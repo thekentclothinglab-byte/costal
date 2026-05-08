@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#070B16">
+<title>Coastal Bespoke Renovations — Kent's Premier Specialists</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══ RESET & ROOT ═══════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+:root{
+  --gold:#C9A96E;--goldl:#E8D5B0;
+  --dark:#0D0E10;--slate:#1E2028;--slate2:#26282F;
+  --muted:#6E717D;--soft:#A8ABB7;--cream:#F6F4F0;--warm:#FDFBF8;
+  --ocean:#0F2030;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;}
+body{
+  font-family:'Outfit',sans-serif;
+  background:#0D0E10;background-color:#0D0E10;
+  color:var(--cream);overflow-x:hidden;
+  overscroll-behavior-y:none;
+  touch-action:pan-y;
+  -webkit-touch-callout:none;
+}
+/* Allow text selection where needed */
+p,h1,h2,h3,.tctext,.scdesc,.psd,.cival,.ftag,input,textarea,select{
+  -webkit-user-select:text;user-select:text;
+}
+input,textarea,select{touch-action:manipulation;}
+
+/* ═══ CURSOR ══════════════════════════════════════════════ */
+@media(pointer:fine){body{cursor:none;}#CUR,#CURR{display:block;}}
+@media(pointer:coarse){#CUR,#CURR{display:none;}}
+#CUR{position:fixed;width:7px;height:7px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .18s,height .18s;top:0;left:0;}
+#CURR{position:fixed;width:30px;height:30px;border:1px solid rgba(201,169,110,.42);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);top:0;left:0;}
+
+/* ═══ NAV ═════════════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:68px;
+  padding:0 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  transition:background .5s,box-shadow .5s;
+}
+nav.on{
+  background:rgba(5,8,18,.85);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+  backdrop-filter:blur(28px) saturate(160%);
+  box-shadow:0 1px 0 rgba(201,169,110,.12),0 4px 24px rgba(0,0,0,.5);
+}
+/* Scan line on scrolled nav */
+nav.on::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,169,110,.6),rgba(180,230,255,.8),rgba(201,169,110,.6),transparent);
+  background-size:200% 100%;
+  animation:navScan 5s ease-in-out infinite;
+}
+@keyframes navScan{0%,100%{background-position:150% 0;opacity:.4;}50%{background-position:-50% 0;opacity:1;}}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex-shrink:0;}
+.logo-mark{font-size:.55rem;color:var(--gold);animation:logoGem 4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(201,169,110,.5));}
+@keyframes logoGem{0%,100%{opacity:.5;}50%{opacity:1;filter:drop-shadow(0 0 12px rgba(201,169,110,.8));}}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:300;letter-spacing:.16em;text-transform:uppercase;color:var(--goldl);line-height:1;transition:color .3s;}
+.logo-text b{color:var(--gold);font-weight:600;}
+.logo-sub{display:block;font-size:.58rem;letter-spacing:.28em;color:rgba(201,169,110,.42);margin-top:.18rem;}
+.logo:hover .logo-text{color:var(--gold);}
+
+/* Nav links */
+.navlinks{display:flex;list-style:none;}
+.navlinks a{
+  display:flex;flex-direction:column;align-items:center;padding:.5rem 1rem;
+  text-decoration:none;position:relative;
+  font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(168,171,183,.65);transition:color .3s;
+}
+.navlinks a::before{
+  content:attr(data-num);display:block;
+  font-size:.44rem;font-weight:500;letter-spacing:.2em;
+  color:transparent;transition:color .3s,transform .3s;
+  transform:translateY(4px);line-height:1;margin-bottom:.15rem;
+}
+.navlinks a::after{
+  content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;
+  background:linear-gradient(90deg,var(--gold),rgba(160,225,255,.9),var(--gold));
+  transition:left .4s,right .4s;
+}
+.navlinks a:hover,.navlinks a.active{color:rgba(201,169,110,.9);}
+.navlinks a:hover::before,.navlinks a.active::before{color:rgba(201,169,110,.5);transform:translateY(0);}
+.navlinks a:hover::after,.navlinks a.active::after{left:12%;right:12%;}
+
+/* Nav right */
+.nav-right{display:flex;align-items:center;gap:1.4rem;flex-shrink:0;}
+.nav-status{display:flex;align-items:center;gap:.5rem;padding:.28rem .7rem;border:1px solid rgba(201,169,110,.12);background:rgba(201,169,110,.04);border-radius:100px;}
+.nav-status-dot{width:5px;height:5px;border-radius:50%;background:#4ade80;flex-shrink:0;box-shadow:0 0 6px rgba(74,222,128,.7);animation:statusPulse 2.5s ease-in-out infinite;}
+@keyframes statusPulse{0%,100%{opacity:.6;}50%{opacity:1;box-shadow:0 0 10px rgba(74,222,128,.9);}}
+.nav-status-txt{font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(168,171,183,.45);white-space:nowrap;}
+
+/* CTA */
+.navcta{
+  position:relative;overflow:hidden;
+  font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dark);text-decoration:none;white-space:nowrap;flex-shrink:0;
+}
+.navcta-inner{
+  display:block;padding:.6rem 1.4rem;background:var(--gold);
+  transition:background .3s;position:relative;z-index:1;
+}
+.navcta::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,169,110,.6),rgba(160,225,255,.4),rgba(201,169,110,.6));
+  background-size:200% 200%;opacity:0;transition:opacity .4s;
+}
+.navcta:hover::before{opacity:1;}
+.navcta:hover .navcta-inner{background:var(--goldl);}
+.navcta:hover{box-shadow:0 0 20px rgba(201,169,110,.25);}
+
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:12px 4px;margin:-8px;}
+.burger span{display:block;width:22px;height:1px;background:var(--gold);transition:all .3s;}
+
+/* ═══ HERO ════════════════════════════════════════════════ */
+#hero{
+  position:relative;width:100%;
+  height:100vh;height:100dvh;min-height:600px;
+  background:#070B16;
+  overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+}
+#blueprint-wrap{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;}
+.hfl{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,11,20,1) 0%,rgba(8,11,20,.99) 28%,rgba(8,11,20,.96) 40%,rgba(8,11,20,.75) 52%,rgba(8,11,20,.2) 65%,transparent 100%);}
+.hfb{position:absolute;bottom:0;left:0;right:0;height:200px;z-index:2;pointer-events:none;
+  background:linear-gradient(to top,var(--dark),transparent);}
+
+.hbody{position:relative;z-index:3;padding:8rem 7rem 4rem;max-width:640px;display:flex;flex-direction:column;}
+.htag{display:flex;align-items:center;gap:.9rem;margin-bottom:1.5rem;opacity:0;transform:translateY(16px);transition:opacity .9s .1s,transform .9s .1s;}
+.htag.v{opacity:1;transform:none;}
+.htagline{width:2.4rem;height:1px;background:var(--gold);flex-shrink:0;}
+.htagtxt{font-size:.6rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);}
+h1.htitle{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,5.5vw,6.2rem);font-weight:300;line-height:1.02;color:var(--warm);margin-bottom:1.8rem;opacity:0;transform:translateY(26px);transition:opacity 1.1s .3s,transform 1.1s .3s;}
+h1.htitle em{font-style:italic;color:var(--goldl);}
+h1.htitle.v{opacity:1;transform:none;}
+.hsub{font-size:.91rem;font-weight:300;line-height:1.95;color:var(--muted);max-width:420px;margin-bottom:2.2rem;opacity:0;transition:opacity .9s .65s;}
+.hsub.v{opacity:1;}
+.hbtns{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;opacity:0;transition:opacity .9s .9s;}
+.hbtns.v{opacity:1;}
+.btnsolid{font-size:.66rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:.95rem 2.4rem;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;white-space:nowrap;position:relative;overflow:hidden;}
+.btnsolid::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-100%);transition:transform .5s;}
+.btnsolid:hover::before{transform:translateX(100%);}
+.btnsolid:hover{background:var(--goldl);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,169,110,.3);}
+.btnghost{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;transition:color .3s;white-space:nowrap;}
+.btnghost:hover{color:var(--gold);}
+.hstats{position:absolute;bottom:max(3rem,calc(2rem + env(safe-area-inset-bottom)));left:max(7rem,calc(5rem + env(safe-area-inset-left)));z-index:3;display:flex;gap:3.5rem;opacity:0;transition:opacity .9s 1.15s;}
+.hstats.v{opacity:1;}
+.hnum{font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:300;color:var(--gold);line-height:1;}
+.hlbl{font-size:.59rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;}
+.scrl{position:absolute;bottom:2.2rem;right:3.5rem;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;transition:opacity .9s 1.4s;}
+.scrl.v{opacity:1;}
+.scrltxt{font-size:.54rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;}
+.scrlbar{width:1px;height:42px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrlpls 2.2s ease-in-out infinite;}
+@keyframes scrlpls{0%,100%{opacity:.2;transform:scaleY(.35);transform-origin:top;}55%{opacity:1;transform:scaleY(1);transform-origin:top;}}
+
+/* ═══ SHARED ══════════════════════════════════════════════ */
+section{padding:7rem 8rem;}
+.eye{font-size:.6rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;display:flex;align-items:center;gap:.85rem;}
+.eye::before{content:'';width:2rem;height:1px;background:linear-gradient(90deg,var(--gold),rgba(120,200,255,.6));}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.4vw,3.8rem);font-weight:300;line-height:1.1;color:var(--warm);}
+.stitle em{font-style:italic;color:var(--goldl);}
+
+/* Luxury animated divider */
+.divider{position:relative;height:auto;margin:0 6rem;display:flex;align-items:center;justify-content:center;}
+.divider::before{content:'◆';font-size:.42rem;color:rgba(201,169,110,.55);position:relative;z-index:2;text-shadow:0 0 12px rgba(201,169,110,.6);animation:gemPulse 4s ease-in-out infinite;}
+.divider::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,transparent 0%,rgba(201,169,110,.08) 8%,rgba(201,169,110,.5) 45%,rgba(201,169,110,.5) 55%,rgba(201,169,110,.08) 92%,transparent 100%);}
+.divider-inner{position:absolute;top:50%;left:0;right:0;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,transparent 0%,transparent 40%,rgba(255,235,180,.9) 50%,transparent 60%,transparent 100%);background-size:300% 100%;animation:divSlide 4s ease-in-out infinite;}
+@keyframes gemPulse{0%,100%{opacity:.5;text-shadow:0 0 8px rgba(201,169,110,.4);}50%{opacity:1;text-shadow:0 0 16px rgba(201,169,110,.8),0 0 32px rgba(201,169,110,.35);}}
+@keyframes divSlide{0%{background-position:150% 0;opacity:0;}20%{opacity:1;}80%{opacity:1;}100%{background-position:-150% 0;opacity:0;}}
+
+/* Reveal animation */
+/* rv: hidden only when JS has loaded and added .js-ready to body */
+body.js-ready .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease;}
+body.js-ready .rv.vis{opacity:1;transform:none;}
+/* Also keep hero elements visible regardless */
+.htag,.htitle,.hsub,.hbtns,.hstats,.scrl{transition:opacity .9s,transform .9s;}
+
+/* ═══ ABOUT ═══════════════════════════════════════════════ */
+#about{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;}
+.avis{position:relative;padding-bottom:3.5rem;}
+.amain{width:100%;aspect-ratio:4/5;overflow:hidden;position:relative;}
+.amain::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(201,169,110,.05) 50%,transparent 70%);background-size:200% 200%;animation:imgShimmer 8s ease-in-out infinite;}
+@keyframes imgShimmer{0%,100%{background-position:200% 0;}50%{background-position:-200% 0;}}
+.aacc{position:absolute;bottom:0;right:-1.8rem;width:52%;aspect-ratio:4/3;border:4px solid var(--dark);overflow:hidden;}
+.atag{position:absolute;top:1.2rem;left:1.2rem;font-size:.57rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:rgba(13,14,16,.88);padding:.38rem .75rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+.atxt p{font-size:.91rem;font-weight:300;line-height:1.95;color:var(--muted);margin-top:1.4rem;}
+.afeats{margin-top:2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+.af{display:flex;align-items:flex-start;gap:.65rem;padding:.3rem 0;}
+.afdot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;margin-top:.52rem;animation:dotPulse 3s ease-in-out infinite;}
+.af:nth-child(2) .afdot{animation-delay:.4s;}.af:nth-child(3) .afdot{animation-delay:.8s;}.af:nth-child(4) .afdot{animation-delay:1.2s;}.af:nth-child(5) .afdot{animation-delay:1.6s;}.af:nth-child(6) .afdot{animation-delay:2s;}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 4px rgba(201,169,110,.3);}50%{box-shadow:0 0 10px rgba(201,169,110,.8);}}
+.aftxt{font-size:.79rem;color:var(--cream);line-height:1.6;transition:color .3s;}
+.af:hover .aftxt{color:var(--goldl);}
+
+/* ═══ SERVICES ════════════════════════════════════════════ */
+#services{background:var(--slate);padding:7rem 8rem;position:relative;overflow:hidden;}
+.srvhdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4.5rem;flex-wrap:wrap;gap:1.8rem;}
+.srvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,169,110,.07);}
+.sc{background:var(--slate);padding:2.6rem 2.2rem;position:relative;overflow:hidden;transition:background .4s,box-shadow .4s;}
+/* Corner brackets */
+.sc::before{content:'';position:absolute;top:0;left:0;width:20px;height:20px;border-top:1px solid rgba(201,169,110,0);border-left:1px solid rgba(201,169,110,0);transition:all .4s;}
+.sc:hover::before{border-color:rgba(201,169,110,.55);width:30px;height:30px;}
+.sc-bracket{position:absolute;bottom:0;right:0;width:20px;height:20px;border-bottom:1px solid rgba(201,169,110,0);border-right:1px solid rgba(201,169,110,0);transition:all .4s;}
+.sc:hover .sc-bracket{border-color:rgba(201,169,110,.55);width:30px;height:30px;}
+/* Gold underline */
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(120,200,255,.8));transform:scaleX(0);transform-origin:left;transition:transform .5s;box-shadow:0 0 8px rgba(201,169,110,.5);}
+.sc:hover{background:rgba(201,169,110,.025);}
+.sc:hover::after{transform:scaleX(1);}
+.scnum{font-family:'Cormorant Garamond',serif;font-size:.82rem;color:rgba(201,169,110,.28);margin-bottom:1.7rem;transition:color .3s;}
+.sc:hover .scnum{color:rgba(201,169,110,.6);}
+.scico{width:42px;height:42px;margin-bottom:1.3rem;opacity:.65;transition:opacity .3s,transform .4s;}
+.sc:hover .scico{opacity:.95;filter:drop-shadow(0 0 8px rgba(201,169,110,.5));transform:translateY(-2px);}
+.scname{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--warm);margin-bottom:.85rem;line-height:1.2;transition:color .3s;}
+.sc:hover .scname{color:var(--goldl);}
+.scdesc{font-size:.82rem;font-weight:300;color:var(--muted);line-height:1.85;margin-bottom:1.7rem;}
+.sclnk{font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:gap .3s;}
+.sclnk:hover{gap:.9rem;}
+.scwide{grid-column:span 2;background:var(--ocean);display:grid;grid-template-columns:1fr 1fr;}
+.scwidec{padding:2.6rem 2.2rem;}
+.scwidev{overflow:hidden;min-height:250px;background:var(--dark);}
+
+/* ═══ PROCESS ═════════════════════════════════════════════ */
+#process{padding:7rem 8rem;position:relative;overflow:hidden;}
+#process::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+.prchdr{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:4.5rem;position:relative;z-index:1;}
+.prcsteps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:1;}
+.prcsteps::before{content:'';position:absolute;top:2rem;left:12%;right:12%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(120,200,255,.5),rgba(201,169,110,.1));background-size:200% 100%;animation:processLine 6s linear infinite;}
+@keyframes processLine{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+.ps{padding:0 1.7rem;position:relative;z-index:1;}
+.psnum{width:4rem;height:4rem;border:1px solid rgba(201,169,110,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin-bottom:1.9rem;position:relative;z-index:2;background:var(--dark);transition:all .4s;}
+.psnum::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle,transparent 60%,rgba(201,169,110,.35) 100%);opacity:0;transition:opacity .5s;animation:psGlow 2s ease-in-out infinite paused;}
+@keyframes psGlow{0%,100%{opacity:.3;}50%{opacity:.8;}}
+.ps:hover .psnum{background:var(--gold);color:var(--dark);border-color:var(--gold);box-shadow:0 0 20px rgba(201,169,110,.4);}
+.ps:hover .psnum::after{opacity:1;animation-play-state:running;}
+.pst{font-family:'Cormorant Garamond',serif;font-size:1.22rem;font-weight:400;color:var(--warm);margin-bottom:.65rem;transition:color .3s;}
+.ps:hover .pst{color:var(--goldl);}
+.psd{font-size:.81rem;font-weight:300;color:var(--muted);line-height:1.85;}
+
+/* ═══ PROJECTS ════════════════════════════════════════════ */
+#projects{background:var(--slate);padding:7rem 8rem;position:relative;}
+.projhdr{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:3.8rem;}
+.projgrid{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:1.4rem;}
+.pj{position:relative;overflow:hidden;}
+.pj:first-child{grid-row:span 2;}
+.pjinner{width:100%;height:100%;min-height:275px;display:block;}
+.pj:first-child .pjinner{min-height:520px;}
+.pjbg{width:100%;height:100%;display:block;transition:transform .7s ease;}
+.pj:hover .pjbg{transform:scale(1.05);}
+.pjov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,14,16,.95) 0%,transparent 52%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.7rem;transition:background .4s;}
+.pj:hover .pjov{background:linear-gradient(to top,rgba(13,14,16,.98) 0%,rgba(13,14,16,.5) 50%,rgba(201,169,110,.03) 100%);}
+.pjtag{font-size:.57rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem;text-shadow:0 0 10px rgba(201,169,110,.4);}
+.pjname{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--warm);margin-bottom:.18rem;transition:transform .4s;}
+.pj:hover .pjname{transform:translateY(-3px);}
+.pjloc{font-size:.7rem;color:var(--muted);}
+
+/* ═══ TESTIMONIALS ════════════════════════════════════════ */
+#testimonials{padding:7rem 8rem;position:relative;overflow:hidden;}
+#testimonials::before{content:'❝';position:absolute;top:4rem;right:8rem;font-size:16rem;line-height:1;color:rgba(201,169,110,.022);font-family:'Cormorant Garamond',serif;pointer-events:none;animation:quoteFloat 8s ease-in-out infinite;}
+@keyframes quoteFloat{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-10px) rotate(-1deg);}}
+.testgrid{margin-top:3.8rem;display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;}
+.tc{background:var(--slate);padding:2.4rem;border-left:2px solid var(--gold);position:relative;transition:transform .4s,box-shadow .4s;}
+.tc::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:5.5rem;color:rgba(201,169,110,.06);position:absolute;top:.4rem;right:1.4rem;line-height:1;}
+/* Safe gradient left border via pseudo */
+.tc::after{content:'';position:absolute;top:0;left:-2px;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),rgba(120,200,255,.5),rgba(201,169,110,.2));}
+.tc:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 1px rgba(201,169,110,.1);}
+.stars{display:flex;gap:3px;margin-bottom:.9rem;}
+.stars span{color:var(--gold);font-size:.78rem;display:inline-block;animation:starFloat 2s ease-in-out infinite;}
+.stars span:nth-child(2){animation-delay:.1s;}.stars span:nth-child(3){animation-delay:.2s;}.stars span:nth-child(4){animation-delay:.3s;}.stars span:nth-child(5){animation-delay:.4s;}
+@keyframes starFloat{0%,100%{transform:translateY(0);text-shadow:0 0 6px rgba(201,169,110,.4);}50%{transform:translateY(-1.5px);text-shadow:0 0 12px rgba(201,169,110,.8);}}
+.tctext{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;font-weight:300;color:var(--cream);line-height:1.85;margin-bottom:1.4rem;}
+.tcauth{font-size:.7rem;font-weight:500;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;}
+.tcloc{font-size:.67rem;color:var(--muted);margin-top:.22rem;}
+
+/* ═══ CONTACT ══════════════════════════════════════════════ */
+#contact{background:linear-gradient(135deg,var(--ocean) 0%,#050d18 100%);padding:7rem 8rem;position:relative;overflow:hidden;}
+#contact::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(120,200,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(120,200,255,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+.cgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:7rem;margin-top:3.8rem;}
+.cinfo p{font-size:.89rem;font-weight:300;line-height:1.92;color:var(--muted);margin-bottom:2.4rem;}
+.citem{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem;transition:transform .3s;}
+.citem:hover{transform:translateX(4px);}
+.cico{width:40px;height:40px;background:rgba(201,169,110,.07);border:1px solid rgba(201,169,110,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .4s;}
+.citem:hover .cico{background:rgba(201,169,110,.14);border-color:rgba(201,169,110,.4);box-shadow:0 0 12px rgba(201,169,110,.25);}
+.cico svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.cilbl{font-size:.58rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.22rem;}
+.cival{font-size:.87rem;font-weight:300;color:var(--cream);}
+label{display:block;font-size:.58rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+input,textarea,select{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(201,169,110,.1);color:var(--cream);padding:.82rem .95rem;font-family:'Outfit',sans-serif;font-size:16px;font-weight:300;outline:none;transition:border-color .3s,box-shadow .3s;margin-bottom:1.2rem;-webkit-appearance:none;appearance:none;border-radius:0;}
+input:focus,textarea:focus,select:focus{border-color:rgba(201,169,110,.45);box-shadow:0 0 0 3px rgba(201,169,110,.07);}
+textarea{resize:vertical;min-height:110px;}
+select option{background:#0F2030;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+button.fsub{width:100%;padding:1.05rem;background:var(--gold);color:var(--dark);font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;transition:background .3s;margin-top:.4rem;border-radius:0;-webkit-appearance:none;position:relative;overflow:hidden;}
+button.fsub::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);transform:translateX(-100%);transition:transform .5s;}
+button.fsub:hover::before{transform:translateX(100%);}
+button.fsub:hover{background:var(--goldl);box-shadow:0 0 20px rgba(201,169,110,.3);}
+
+/* ═══ FOOTER ══════════════════════════════════════════════ */
+footer{background:var(--dark);border-top:1px solid rgba(201,169,110,.08);padding:4rem 8rem;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:4rem;position:relative;overflow:hidden;}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,110,.6),rgba(120,200,255,.8),rgba(201,169,110,.6),transparent);background-size:200% 100%;animation:footScan 8s linear infinite;}
+@keyframes footScan{0%{background-position:100% 0;}100%{background-position:-100% 0;}}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--goldl);display:block;margin-bottom:.9rem;text-decoration:none;}
+.flogo b{color:var(--gold);}
+.ftag{font-size:.79rem;font-weight:300;color:var(--muted);line-height:1.8;margin-bottom:1.4rem;}
+.fsocial{display:flex;gap:.65rem;}
+.fsoc{width:35px;height:35px;border:1px solid rgba(201,169,110,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .35s;}
+.fsoc:hover{border-color:var(--gold);background:rgba(201,169,110,.08);box-shadow:0 0 12px rgba(201,169,110,.25);transform:translateY(-2px);}
+.fsoc svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s;}
+.fsoc:hover svg{stroke:var(--gold);}
+.fcol h4{font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;}
+.fcol ul{list-style:none;}
+.fcol li{margin-bottom:.65rem;}
+.fcol a{font-size:.81rem;font-weight:300;color:var(--muted);text-decoration:none;transition:color .3s;}
+.fcol a:hover{color:var(--gold);}
+.fbot{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding:1.4rem 8rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.fcopy{font-size:.69rem;color:rgba(110,113,125,.38);}
+.fbadges{display:flex;gap:1.8rem;flex-wrap:wrap;}
+.fbadge{font-size:.6rem;color:rgba(110,113,125,.3);letter-spacing:.1em;text-transform:uppercase;}
+.toast{position:fixed;bottom:max(2rem,calc(1rem + env(safe-area-inset-bottom)));right:max(2rem,calc(1rem + env(safe-area-inset-right)));background:var(--gold);color:var(--dark);padding:1rem 1.4rem;font-size:.79rem;font-weight:500;z-index:9999;transform:translateY(70px);opacity:0;transition:all .4s;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ═══ MOBILE ══════════════════════════════════════════════ */
+@media(max-width:960px){
+  nav{padding:0 1.5rem;}
+  .navlinks,.navcta,.nav-right{display:none;}
+  .burger{display:flex;}
+  #hero{justify-content:flex-end;}
+  .hfl{background:linear-gradient(180deg,rgba(8,11,20,.65) 0%,rgba(8,11,20,.92) 55%,rgba(8,11,20,.99) 100%);}
+  .hbody{padding:0 1.6rem 7rem;max-width:100%;background:linear-gradient(to top,rgba(8,11,20,1) 0%,rgba(8,11,20,.9) 60%,transparent 100%);}
+  h1.htitle{font-size:2.6rem;}
+  .hsub{max-width:100%;}
+  .hstats{left:1.6rem;gap:2rem;bottom:2rem;}
+  .hnum{font-size:1.9rem;}
+  .scrl{display:none;}
+  section{padding:3.5rem 1.5rem;}
+  #about{grid-template-columns:1fr;gap:3.5rem;}
+  .avis{padding-bottom:3rem;}
+  .aacc{right:-0.5rem;}
+  #services{padding:3.5rem 1.5rem;}
+  .srvgrid{grid-template-columns:1fr;}
+  .scwide{grid-column:span 1;grid-template-columns:1fr;}
+  .scwidev{min-height:180px;}
+  .srvhdr{flex-direction:column;align-items:flex-start;}
+  #process{padding:3.5rem 1.5rem;}
+  .prcsteps{grid-template-columns:1fr 1fr;gap:2.5rem;}
+  .prcsteps::before{display:none;}
+  .ps{padding:0 .5rem;}
+  #projects{padding:3.5rem 1.5rem;}
+  .projgrid{grid-template-columns:1fr;grid-template-rows:auto;}
+  .pj:first-child{grid-row:span 1;}
+  .pj:first-child .pjinner{min-height:300px;}
+  .pjinner{min-height:220px;}
+  #testimonials{padding:3.5rem 1.5rem;}
+  .testgrid{grid-template-columns:1fr;}
+  #contact{padding:3.5rem 1.5rem;}
+  .cgrid{grid-template-columns:1fr;gap:2.5rem;}
+  .frow{grid-template-columns:1fr 1fr;}
+  footer{grid-template-columns:1fr 1fr;padding:2.5rem 1.5rem;gap:2rem;}
+  .fbot{padding:1.2rem 1.5rem;}
+  .divider{margin:0 1.5rem;}
+}
+@media(max-width:480px){
+  h1.htitle{font-size:2.1rem;}
+  .hstats{gap:1.5rem;}
+  .hnum{font-size:1.7rem;}
+  .frow{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr;}
+  .fbadges{gap:1rem;}
+}
+/* Reduce animations on mobile for performance */
+@media(max-width:768px),(prefers-reduced-motion:reduce){
+  .logo-mark,#testimonials::before,.amain::after,footer::before,nav.on::after{animation:none!important;}
+  .afdot,.stars span{animation:none!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="CUR"></div>
+<div id="CURR"></div>
+
+<nav id="mainnav">
+  <!-- Logo -->
+  <a href="#hero" class="logo">
+    <span class="logo-mark">◆</span>
+    <span class="logo-text">Coastal <b>Bespoke</b> <span class="logo-sub">Renovations</span></span>
+  </a>
+
+  <!-- Links with number indicators -->
+  <ul class="navlinks">
+    <li><a href="#about"       data-num="01">About</a></li>
+    <li><a href="#services"    data-num="02">Services</a></li>
+    <li><a href="#process"     data-num="03">Process</a></li>
+    <li><a href="#projects"    data-num="04">Projects</a></li>
+    <li><a href="#contact"     data-num="05">Contact</a></li>
+  </ul>
+
+  <!-- Right side -->
+  <div class="nav-right">
+    <div class="nav-status">
+      <span class="nav-status-dot"></span>
+      <span class="nav-status-txt">Kent Coast</span>
+    </div>
+    <a href="#contact" class="navcta">
+      <span class="navcta-inner">Free Consultation</span>
+    </a>
+  </div>
+
+  <div class="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<section id="hero">
+  <div id="blueprint-wrap" style="position:absolute;inset:0;z-index:1;overflow:hidden;"></div>
+  <div class="hfl"></div>
+  <div class="hfb"></div>
+
+  <div class="hbody">
+    <div class="htag"><div class="htagline"></div><div class="htagtxt">Kent's Premier Renovation Specialists</div></div>
+    <h1 class="htitle">Spaces Built<br>to <em>Last</em> a<br>Lifetime</h1>
+    <p class="hsub">Bespoke coastal renovations crafted with precision engineering, heritage craftsmanship, and architectural vision — from Ramsgate to the South Coast.</p>
+    <div class="hbtns">
+      <a href="#projects" class="btnsolid">View Our Work</a>
+      <a href="#services" class="btnghost">Our Services →</a>
+    </div>
+  </div>
+
+  <div class="hstats">
+    <div><div class="hnum">18+</div><div class="hlbl">Years Experience</div></div>
+    <div><div class="hnum">340</div><div class="hlbl">Projects Completed</div></div>
+    <div><div class="hnum">100%</div><div class="hlbl">Client Satisfaction</div></div>
+  </div>
+  <div class="scrl"><span class="scrltxt">Scroll</span><div class="scrlbar"></div></div>
+</section>
+
+<div class="divider"><span class="divider-inner"></span></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="avis rv">
+    <div class="amain">
+      <svg viewBox="0 0 420 530" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1D3A4A"/><stop offset="100%" stop-color="#0a1520"/></linearGradient>
+          <linearGradient id="wg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(201,169,110,.16)"/><stop offset="100%" stop-color="rgba(201,169,110,.03)"/></linearGradient>
+        </defs>
+        <rect width="420" height="530" fill="url(#ag1)"/>
+        <rect y="415" width="420" height="115" fill="rgba(0,0,0,.38)"/>
+        <rect x="30" y="148" width="360" height="267" fill="rgba(255,255,255,.025)" stroke="rgba(201,169,110,.25)" stroke-width="1"/>
+        <polygon points="18,148 210,52 402,148" fill="rgba(201,169,110,.06)" stroke="rgba(201,169,110,.5)" stroke-width="1.5"/>
+        <rect x="83" y="70" width="22" height="80" fill="rgba(255,255,255,.03)" stroke="rgba(201,169,110,.25)" stroke-width=".8"/>
+        <rect x="86" y="66" width="16" height="5" fill="rgba(201,169,110,.28)"/>
+        <rect x="292" y="63" width="22" height="87" fill="rgba(255,255,255,.03)" stroke="rgba(201,169,110,.25)" stroke-width=".8"/>
+        <rect x="295" y="59" width="16" height="5" fill="rgba(201,169,110,.28)"/>
+        <rect x="48" y="188" width="65" height="88" fill="url(#wg1)" stroke="rgba(201,169,110,.42)" stroke-width=".8"/>
+        <line x1="48" y1="232" x2="113" y2="232" stroke="rgba(201,169,110,.2)" stroke-width=".5"/>
+        <line x1="80" y1="188" x2="80" y2="276" stroke="rgba(201,169,110,.2)" stroke-width=".5"/>
+        <rect x="50" y="276" width="61" height="4" fill="rgba(201,169,110,.18)"/>
+        <rect x="173" y="188" width="65" height="88" fill="url(#wg1)" stroke="rgba(201,169,110,.42)" stroke-width=".8"/>
+        <line x1="173" y1="232" x2="238" y2="232" stroke="rgba(201,169,110,.2)" stroke-width=".5"/>
+        <line x1="205" y1="188" x2="205" y2="276" stroke="rgba(201,169,110,.2)" stroke-width=".5"/>
+        <rect x="175" y="276" width="61" height="4" fill="rgba(201,169,110,.18)"/>
+        <rect x="298" y="188" width="65" height="88" fill="url(#wg1)" stroke="rgba(201,169,110,.42)" stroke-width=".8"/>
+        <line x1="298" y1="232" x2="363" y2="232" stroke="rgba(201,169,110,.2)" stroke-width=".5"/>
+        <line x1="330" y1="188" x2="330" y2="276" stroke="rgba(201,169,110,.2)" stroke-width=".5"/>
+        <rect x="300" y="276" width="61" height="4" fill="rgba(201,169,110,.18)"/>
+        <rect x="63" y="306" width="50" height="63" fill="url(#wg1)" stroke="rgba(201,169,110,.3)" stroke-width=".8"/>
+        <line x1="88" y1="306" x2="88" y2="369" stroke="rgba(201,169,110,.15)" stroke-width=".5"/>
+        <rect x="185" y="306" width="50" height="63" fill="url(#wg1)" stroke="rgba(201,169,110,.3)" stroke-width=".8"/>
+        <line x1="210" y1="306" x2="210" y2="369" stroke="rgba(201,169,110,.15)" stroke-width=".5"/>
+        <rect x="308" y="306" width="50" height="63" fill="url(#wg1)" stroke="rgba(201,169,110,.3)" stroke-width=".8"/>
+        <line x1="333" y1="306" x2="333" y2="369" stroke="rgba(201,169,110,.15)" stroke-width=".5"/>
+        <rect x="175" y="338" width="65" height="77" fill="rgba(201,169,110,.05)" stroke="rgba(201,169,110,.4)" stroke-width=".8"/>
+        <path d="M175,338 Q207,317 240,338" fill="rgba(201,169,110,.04)" stroke="rgba(201,169,110,.28)" stroke-width=".8"/>
+        <circle cx="230" cy="377" r="3" fill="rgba(201,169,110,.5)"/>
+        <path d="M0,465 Q105,452 210,465 Q315,478 420,465 L420,530 L0,530 Z" fill="rgba(29,58,74,.42)"/>
+        <text x="210" y="512" text-anchor="middle" fill="rgba(201,169,110,.18)" font-family="Outfit,sans-serif" font-size="7" letter-spacing="3">FRONT ELEVATION · SCALE 1:100</text>
+      </svg>
+    </div>
+    <div class="aacc">
+      <svg viewBox="0 0 240 180" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid slice">
+        <rect width="240" height="180" fill="#1E2028"/>
+        <rect x="14" y="14" width="212" height="152" fill="none" stroke="rgba(201,169,110,.18)" stroke-width=".5"/>
+        <rect x="24" y="24" width="96" height="65" fill="rgba(201,169,110,.04)" stroke="rgba(201,169,110,.22)" stroke-width=".8"/>
+        <rect x="120" y="24" width="96" height="65" fill="rgba(201,169,110,.04)" stroke="rgba(201,169,110,.22)" stroke-width=".8"/>
+        <rect x="24" y="89" width="96" height="65" fill="rgba(201,169,110,.04)" stroke="rgba(201,169,110,.22)" stroke-width=".8"/>
+        <rect x="120" y="89" width="96" height="65" fill="rgba(201,169,110,.04)" stroke="rgba(201,169,110,.22)" stroke-width=".8"/>
+        <line x1="24" y1="56" x2="216" y2="56" stroke="rgba(201,169,110,.1)" stroke-width=".5"/>
+        <line x1="24" y1="121" x2="216" y2="121" stroke="rgba(201,169,110,.1)" stroke-width=".5"/>
+        <line x1="120" y1="24" x2="120" y2="154" stroke="rgba(201,169,110,.1)" stroke-width=".5"/>
+        <text x="120" y="170" text-anchor="middle" fill="rgba(201,169,110,.18)" font-family="Outfit,sans-serif" font-size="6.5" letter-spacing="2">FLOOR PLAN · GF</text>
+      </svg>
+      <div class="atag">Ground Floor Plan</div>
+    </div>
+  </div>
+  <div class="atxt">
+    <div class="eye rv">Our Story</div>
+    <h2 class="stitle rv" style="transition-delay:.1s;">Master Craftsmen<br>of the <em>Coast</em></h2>
+    <p class="rv" style="transition-delay:.15s;">Founded in Ramsgate in 2006, Coastal Bespoke Renovations has spent nearly two decades becoming the definitive choice for discerning homeowners across Kent, East Sussex, and the South Coast.</p>
+    <p class="rv" style="transition-delay:.2s;">We combine heritage craftsmanship with modern engineering precision. Every project begins with structural analysis, 3D modelling, and meticulous planning before a single tool is raised.</p>
+    <div class="afeats rv" style="transition-delay:.25s;">
+      <div class="af"><div class="afdot"></div><div class="aftxt">RIBA &amp; FMB Registered</div></div>
+      <div class="af"><div class="afdot"></div><div class="aftxt">Full Architectural Drawing Service</div></div>
+      <div class="af"><div class="afdot"></div><div class="aftxt">Listed Building Specialists</div></div>
+      <div class="af"><div class="afdot"></div><div class="aftxt">Marine-Grade Materials</div></div>
+      <div class="af"><div class="afdot"></div><div class="aftxt">Planning Permission Management</div></div>
+      <div class="af"><div class="afdot"></div><div class="aftxt">10-Year Workmanship Warranty</div></div>
+    </div>
+    <div class="rv" style="transition-delay:.3s;margin-top:2.8rem;"><a href="#process" class="btnsolid">Our Process</a></div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-inner"></span></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="srvhdr rv"><div><div class="eye">What We Do</div><h2 class="stitle">Complete Renovation<br><em>Services</em></h2></div><a href="#contact" class="btnghost">Request a consultation →</a></div>
+  <div class="srvgrid rv" style="transition-delay:.1s;">
+    <div class="sc"><span class="sc-bracket"></span><div class="scnum">01</div><svg class="scico" viewBox="0 0 48 48" fill="none" stroke="rgba(201,169,110,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="28"/><polyline points="6,22 24,8 42,22"/><rect x="18" y="28" width="12" height="14"/></svg><div class="scname">Full Property Renovation</div><p class="scdesc">Complete gut-and-rebuild renovations for period and coastal properties. Structural repairs, new layouts, modern utilities and bespoke finishes throughout.</p><a class="sclnk" href="#contact">Enquire →</a></div>
+    <div class="sc"><span class="sc-bracket"></span><div class="scnum">02</div><svg class="scico" viewBox="0 0 48 48" fill="none" stroke="rgba(201,169,110,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36"/><line x1="6" y1="24" x2="42" y2="24"/><rect x="14" y="30" width="8" height="12"/><rect x="26" y="30" width="8" height="12"/><rect x="14" y="10" width="20" height="12"/></svg><div class="scname">Kitchen &amp; Living Extensions</div><p class="scdesc">Single and double-storey extensions designed to maximise coastal light and flow. Architectural steel, glass, and traditional materials harmonised beautifully.</p><a class="sclnk" href="#contact">Enquire →</a></div>
+    <div class="sc"><span class="sc-bracket"></span><div class="scnum">03</div><svg class="scico" viewBox="0 0 48 48" fill="none" stroke="rgba(201,169,110,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40L8 20L24 8L40 20L40 40"/><rect x="18" y="28" width="12" height="12"/><rect x="12" y="20" width="8" height="8"/><rect x="28" y="20" width="8" height="8"/></svg><div class="scname">Loft Conversions</div><p class="scdesc">Dormer, hip-to-gable, and mansard conversions with sea-view glazing. Full structural engineering and planning applications handled in-house.</p><a class="sclnk" href="#contact">Enquire →</a></div>
+    <div class="sc scwide"><div class="scwidec"><div class="scnum">04</div><svg class="scico" viewBox="0 0 48 48" fill="none" stroke="rgba(201,169,110,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="40" height="28"/><line x1="4" y1="20" x2="44" y2="20"/><line x1="24" y1="10" x2="24" y2="38"/></svg><div class="scname">Architectural Design &amp; Planning</div><p class="scdesc">In-house architectural team producing full technical drawings, 3D visualisations, structural calculations, and planning applications. Completely stress-free from concept to approval.</p><a class="sclnk" href="#contact">Enquire →</a></div><div class="scwidev"><svg viewBox="0 0 280 250" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid slice"><rect width="280" height="250" fill="#0a1520"/><defs><pattern id="bpat" width="20" height="20" patternUnits="userSpaceOnUse"><line x1="20" y1="0" x2="20" y2="20" stroke="rgba(201,169,110,.06)" stroke-width=".5"/><line x1="0" y1="20" x2="20" y2="20" stroke="rgba(201,169,110,.06)" stroke-width=".5"/></pattern></defs><rect width="280" height="250" fill="url(#bpat)"/><g transform="translate(140,78)"><polygon points="0,-52 84,0 0,52 -84,0" fill="rgba(201,169,110,.04)" stroke="rgba(201,169,110,.42)" stroke-width="1"/><polygon points="0,-52 84,0 84,42 0,94" fill="rgba(255,255,255,.02)" stroke="rgba(201,169,110,.2)" stroke-width=".8"/><polygon points="0,-52 -84,0 -84,42 0,94" fill="rgba(255,255,255,.015)" stroke="rgba(201,169,110,.15)" stroke-width=".8"/><line x1="-84" y1="0" x2="0" y2="-52" stroke="rgba(201,169,110,.5)" stroke-width="1.5"/><line x1="84" y1="0" x2="0" y2="-52" stroke="rgba(201,169,110,.38)" stroke-width="1.5"/></g><text x="140" y="218" text-anchor="middle" fill="rgba(201,169,110,.18)" font-family="Outfit,sans-serif" font-size="7" letter-spacing="3">3D CONCEPT VISUALISATION</text></svg></div></div>
+    <div class="sc"><span class="sc-bracket"></span><div class="scnum">05</div><svg class="scico" viewBox="0 0 48 48" fill="none" stroke="rgba(201,169,110,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38Q10 28 18 26Q22 24 24 18Q26 12 30 10Q36 8 42 14"/><line x1="6" y1="38" x2="42" y2="38" stroke-width="2"/><circle cx="18" cy="26" r="2" fill="rgba(201,169,110,.5)" stroke="none"/></svg><div class="scname">Coastal Weatherproofing</div><p class="scdesc">Specialist marine-grade treatments, cladding, roofing, and damp-proofing solutions engineered for the unique demands of seaside and estuary environments.</p><a class="sclnk" href="#contact">Enquire →</a></div>
+    <div class="sc"><span class="sc-bracket"></span><div class="scnum">06</div><svg class="scico" viewBox="0 0 48 48" fill="none" stroke="rgba(201,169,110,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32"/><path d="M16 24L22 30L32 18"/><circle cx="24" cy="24" r="10"/></svg><div class="scname">Heritage &amp; Listed Buildings</div><p class="scdesc">Sensitive restoration and renovation of listed, conservation area, and period properties. An exemplary planning record with local authorities across Kent.</p><a class="sclnk" href="#contact">Enquire →</a></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="prchdr"><div class="rv"><div class="eye">How We Work</div><h2 class="stitle">A Refined<br><em>Process</em></h2></div><p class="rv" style="max-width:350px;font-size:.83rem;font-weight:300;color:var(--muted);line-height:1.85;transition-delay:.1s;">Every project follows our rigorous four-stage methodology, ensuring flawless delivery and complete confidence at every step.</p></div>
+  <div class="prcsteps">
+    <div class="ps rv" style="transition-delay:.1s;"><div class="psnum">01</div><div class="pst">Discovery &amp; Vision</div><p class="psd">An in-depth consultation at your property to understand your vision, lifestyle, structural constraints, and budget.</p></div>
+    <div class="ps rv" style="transition-delay:.2s;"><div class="psnum">02</div><div class="pst">Design &amp; Planning</div><p class="psd">Full architectural drawings, 3D renders, structural engineering, and materials specification. We handle permissions.</p></div>
+    <div class="ps rv" style="transition-delay:.3s;"><div class="psnum">03</div><div class="pst">Expert Execution</div><p class="psd">Our own specialist teams — no subcontracting core trades. A dedicated project manager on-site throughout.</p></div>
+    <div class="ps rv" style="transition-delay:.4s;"><div class="psnum">04</div><div class="pst">Handover &amp; Beyond</div><p class="psd">Meticulous snagging, full documentation, and a 10-year workmanship warranty. We remain your point of contact.</p></div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-inner"></span></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projhdr"><div class="rv"><div class="eye">Selected Work</div><h2 class="stitle">Recent<br><em>Projects</em></h2></div><a href="#contact" class="btnghost rv" style="transition-delay:.1s;">View full portfolio →</a></div>
+  <div class="projgrid">
+    <div class="pj rv"><div class="pjinner"><svg viewBox="0 0 500 600" class="pjbg" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a2f3a"/><stop offset="100%" stop-color="#0a141a"/></linearGradient><linearGradient id="wg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(201,169,110,.18)"/><stop offset="100%" stop-color="rgba(201,169,110,.04)"/></linearGradient></defs><rect width="500" height="600" fill="url(#pg1)"/><rect x="50" y="198" width="400" height="322" fill="rgba(255,255,255,.025)" stroke="rgba(201,169,110,.2)" stroke-width="1"/><polyline points="28,198 250,88 472,198" fill="rgba(255,255,255,.02)" stroke="rgba(201,169,110,.5)" stroke-width="2"/><rect x="78" y="228" width="70" height="90" fill="url(#wg2)" stroke="rgba(201,169,110,.4)" stroke-width=".8"/><line x1="113" y1="228" x2="113" y2="318" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><line x1="78" y1="273" x2="148" y2="273" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><rect x="80" y="318" width="66" height="4" fill="rgba(201,169,110,.2)"/><rect x="198" y="228" width="70" height="90" fill="url(#wg2)" stroke="rgba(201,169,110,.4)" stroke-width=".8"/><line x1="233" y1="228" x2="233" y2="318" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><line x1="198" y1="273" x2="268" y2="273" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><rect x="200" y="318" width="66" height="4" fill="rgba(201,169,110,.2)"/><rect x="318" y="228" width="70" height="90" fill="url(#wg2)" stroke="rgba(201,169,110,.4)" stroke-width=".8"/><line x1="353" y1="228" x2="353" y2="318" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><line x1="318" y1="273" x2="388" y2="273" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><rect x="320" y="318" width="66" height="4" fill="rgba(201,169,110,.2)"/><rect x="198" y="368" width="80" height="152" fill="rgba(201,169,110,.05)" stroke="rgba(201,169,110,.28)" stroke-width=".8"/><path d="M198,368 Q238,344 278,368" fill="rgba(201,169,110,.04)" stroke="rgba(201,169,110,.22)" stroke-width=".8"/><circle cx="270" cy="444" r="3.5" fill="rgba(201,169,110,.5)"/><rect x="83" y="122" width="22" height="78" fill="rgba(255,255,255,.02)" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><rect x="86" y="118" width="16" height="5" fill="rgba(201,169,110,.32)"/><path d="M0,538 Q125,524 250,538 Q375,552 500,538 L500,600 L0,600 Z" fill="rgba(29,58,74,.45)"/><text x="250" y="586" text-anchor="middle" fill="rgba(201,169,110,.1)" font-family="Outfit,sans-serif" font-size="8" letter-spacing="3">BROADSTAIRS · KENT</text></svg><div class="pjov"><div class="pjtag">Full Renovation · Grade II Listed</div><div class="pjname">The Old Coastguard House</div><div class="pjloc">Broadstairs, Kent · 2024</div></div></div></div>
+    <div class="pj rv" style="transition-delay:.1s;"><div class="pjinner"><svg viewBox="0 0 380 280" class="pjbg" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a2430"/><stop offset="100%" stop-color="#0d1a25"/></linearGradient></defs><rect width="380" height="280" fill="url(#pg2)"/><rect x="20" y="58" width="200" height="182" fill="rgba(255,255,255,.02)" stroke="rgba(201,169,110,.2)" stroke-width=".8"/><rect x="220" y="98" width="140" height="142" fill="rgba(201,169,110,.03)" stroke="rgba(201,169,110,.38)" stroke-width=".8"/><line x1="240" y1="98" x2="240" y2="240" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><line x1="268" y1="98" x2="268" y2="240" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><line x1="298" y1="98" x2="298" y2="240" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><line x1="328" y1="98" x2="328" y2="240" stroke="rgba(201,169,110,.2)" stroke-width=".5"/><rect x="38" y="78" width="60" height="75" fill="rgba(201,169,110,.08)" stroke="rgba(201,169,110,.3)" stroke-width=".5"/><line x1="68" y1="78" x2="68" y2="153" stroke="rgba(201,169,110,.15)" stroke-width=".5"/><rect x="118" y="78" width="60" height="75" fill="rgba(201,169,110,.08)" stroke="rgba(201,169,110,.3)" stroke-width=".5"/><line x1="148" y1="78" x2="148" y2="153" stroke="rgba(201,169,110,.15)" stroke-width=".5"/><text x="190" y="268" text-anchor="middle" fill="rgba(201,169,110,.1)" font-family="Outfit,sans-serif" font-size="7" letter-spacing="2">WHITSTABLE · KENT</text></svg><div class="pjov"><div class="pjtag">Kitchen Extension · Contemporary</div><div class="pjname">Seaward Cottage Extension</div><div class="pjloc">Whitstable, Kent · 2024</div></div></div></div>
+    <div class="pj rv" style="transition-delay:.2s;"><div class="pjinner"><svg viewBox="0 0 380 280" class="pjbg" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e2a35"/><stop offset="100%" stop-color="#101820"/></linearGradient></defs><rect width="380" height="280" fill="url(#pg3)"/><rect x="28" y="78" width="324" height="162" fill="rgba(255,255,255,.02)" stroke="rgba(201,169,110,.14)" stroke-width=".8"/><polyline points="18,78 190,18 362,78" fill="rgba(255,255,255,.01)" stroke="rgba(201,169,110,.42)" stroke-width="1.5"/><rect x="128" y="28" width="104" height="66" fill="rgba(201,169,110,.05)" stroke="rgba(201,169,110,.45)" stroke-width=".8"/><rect x="146" y="36" width="28" height="46" fill="rgba(201,169,110,.1)" stroke="rgba(201,169,110,.35)" stroke-width=".5"/><rect x="192" y="36" width="28" height="46" fill="rgba(201,169,110,.1)" stroke="rgba(201,169,110,.35)" stroke-width=".5"/><rect x="48" y="98" width="55" height="70" fill="rgba(201,169,110,.06)" stroke="rgba(201,169,110,.22)" stroke-width=".5"/><line x1="75" y1="98" x2="75" y2="168" stroke="rgba(201,169,110,.12)" stroke-width=".5"/><rect x="158" y="98" width="55" height="70" fill="rgba(201,169,110,.06)" stroke="rgba(201,169,110,.22)" stroke-width=".5"/><line x1="185" y1="98" x2="185" y2="168" stroke="rgba(201,169,110,.12)" stroke-width=".5"/><rect x="268" y="98" width="55" height="70" fill="rgba(201,169,110,.06)" stroke="rgba(201,169,110,.22)" stroke-width=".5"/><line x1="295" y1="98" x2="295" y2="168" stroke="rgba(201,169,110,.12)" stroke-width=".5"/><text x="190" y="268" text-anchor="middle" fill="rgba(201,169,110,.1)" font-family="Outfit,sans-serif" font-size="7" letter-spacing="2">RAMSGATE · KENT</text></svg><div class="pjov"><div class="pjtag">Loft Conversion · Dormer</div><div class="pjname">Marina View Loft Suite</div><div class="pjloc">Ramsgate, Kent · 2023</div></div></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="rv"><div class="eye">Client Voices</div><h2 class="stitle">What Our Clients<br><em>Say</em></h2></div>
+  <div class="testgrid">
+    <div class="tc rv" style="transition-delay:.05s;"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tctext">"Coastal Bespoke transformed our 1890s fisherman's cottage into a stunning contemporary home while preserving every ounce of its coastal character. Their attention to detail and project management were simply exceptional — and they finished two weeks early."</p><div class="tcauth">James &amp; Catherine Whitmore</div><div class="tcloc">Full renovation · Broadstairs, Kent</div></div>
+    <div class="tc rv" style="transition-delay:.1s;"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tctext">"From the first consultation through to handover, the team were professional, communicative, and extraordinarily skilled. Our glazed extension is the envy of the street. The planning process alone was worth having them handle — completely stress-free."</p><div class="tcauth">Dr. Sarah Pemberton</div><div class="tcloc">Kitchen extension · Whitstable, Kent</div></div>
+    <div class="tc rv" style="transition-delay:.15s;"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tctext">"Working on a Grade II listed property is fraught with complexity — Coastal Bespoke navigated every heritage regulation with expertise. Their relationships with the local planning authority were invaluable. A genuinely outstanding firm."</p><div class="tcauth">Robert &amp; Anne Forsythe</div><div class="tcloc">Heritage renovation · Sandwich, Kent</div></div>
+    <div class="tc rv" style="transition-delay:.2s;"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tctext">"Our loft conversion exceeded every expectation. The sea views from our new master suite are breathtaking, and the quality of build is immaculate. We've already recommended Coastal Bespoke to three neighbours — all equally delighted."</p><div class="tcauth">Michael &amp; Pippa Ashton</div><div class="tcloc">Loft conversion · Ramsgate, Kent</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="eye rv">Get in Touch</div>
+  <h2 class="stitle rv" style="transition-delay:.08s;">Begin Your<br><em>Transformation</em></h2>
+  <div class="cgrid">
+    <div class="cinfo rv" style="transition-delay:.12s;"><p>Whether you have a fully-formed vision or simply a desire for change, we'd be delighted to discuss your project. All consultations are complimentary and without obligation.</p><div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 014.21 2.18 2 2 0 016.21 2h3a2 2 0 012 1.72c.127.96.361 1.9.7 2.81a2 2 0 01-.45 2.11L10.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="cilbl">Phone</div><div class="cival">01843 000 000</div></div></div><div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cilbl">Email</div><div class="cival">hello@coastalbespoke.co.uk</div></div></div><div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cilbl">Studio</div><div class="cival">14 Harbour Street, Ramsgate, Kent CT11 8LN</div></div></div><div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="cilbl">Hours</div><div class="cival">Mon–Fri 8:30am–6pm · Sat by appointment</div></div></div></div>
+    <div class="rv" style="transition-delay:.18s;">
+      <div class="frow"><div><label>First Name</label><input type="text" placeholder="James"></div><div><label>Last Name</label><input type="text" placeholder="Whitmore"></div></div>
+      <div class="frow"><div><label>Email</label><input type="email" placeholder="james@example.com"></div><div><label>Phone</label><input type="tel" placeholder="01843 000 000"></div></div>
+      <label>Property Address</label><input type="text" placeholder="12 Harbour View, Broadstairs">
+      <div class="frow"><div><label>Project Type</label><select><option value="">Select…</option><option>Full Renovation</option><option>Kitchen Extension</option><option>Loft Conversion</option><option>Architectural Design</option><option>Weatherproofing</option><option>Heritage Building</option><option>Other</option></select></div><div><label>Budget Range</label><select><option value="">Select…</option><option>£50k–£100k</option><option>£100k–£250k</option><option>£250k–£500k</option><option>£500k+</option></select></div></div>
+      <label>Tell Us About Your Project</label>
+      <textarea placeholder="Briefly describe your property and what you're hoping to achieve…"></textarea>
+      <button class="fsub" onclick="submitForm()">Request Free Consultation</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><a href="#hero" class="flogo">Coastal <b>Bespoke</b> Renovations</a><p class="ftag">Master craftsmen of the Kent coast, delivering bespoke renovations of exceptional quality since 2006.</p><div class="fsocial"><div class="fsoc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div><div class="fsoc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><div class="fsoc"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 2 17 12 22 22 17 22 7"/></svg></div></div></div>
+  <div class="fcol"><h4>Services</h4><ul><li><a href="#services">Full Renovation</a></li><li><a href="#services">Extensions</a></li><li><a href="#services">Loft Conversions</a></li><li><a href="#services">Architectural Design</a></li><li><a href="#services">Weatherproofing</a></li><li><a href="#services">Heritage Buildings</a></li></ul></div>
+  <div class="fcol"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#process">Our Process</a></li><li><a href="#projects">Portfolio</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#contact">Careers</a></li></ul></div>
+  <div class="fcol"><h4>Areas We Cover</h4><ul><li><a href="#contact">Ramsgate</a></li><li><a href="#contact">Broadstairs</a></li><li><a href="#contact">Whitstable</a></li><li><a href="#contact">Margate</a></li><li><a href="#contact">Sandwich</a></li><li><a href="#contact">Folkestone</a></li></ul></div>
+</footer>
+<div class="fbot"><div class="fcopy">© 2026 Coastal Bespoke Renovations Ltd. Registered in England &amp; Wales · Co. No. 05912347</div><div class="fbadges"><span class="fbadge">FMB Member</span><span class="fbadge">RIBA Approved</span><span class="fbadge">TrustMark</span><span class="fbadge">10yr Guarantee</span></div></div>
+<div class="toast" id="toast">✓ Thank you — we'll be in touch within one working day.</div>
+
+<script>
+// ── Mark JS as running (enables .rv animations safely) ──
+document.body.classList.add('js-ready');
+
+// ── CURSOR (desktop only) ───────────────────────────
+if (window.matchMedia('(pointer:fine)').matches) {
+  var CUR = document.getElementById('CUR');
+  var CURR = document.getElementById('CURR');
+  var cx = -100, cy = -100, rx = -100, ry = -100;
+  document.addEventListener('mousemove', function(e){ cx=e.clientX; cy=e.clientY; });
+  (function tick(){
+    CUR.style.left=cx+'px'; CUR.style.top=cy+'px';
+    rx+=(cx-rx)*.11; ry+=(cy-ry)*.11;
+    CURR.style.left=rx+'px'; CURR.style.top=ry+'px';
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button,.pj,.sc,.fsoc').forEach(function(el){
+    el.addEventListener('mouseenter',function(){ CUR.style.width='12px'; CUR.style.height='12px'; CURR.style.width='44px'; CURR.style.height='44px'; });
+    el.addEventListener('mouseleave',function(){ CUR.style.width='7px'; CUR.style.height='7px'; CURR.style.width='30px'; CURR.style.height='30px'; });
+  });
+}
+
+// ── NAV ────────────────────────────────────────────
+var nav = document.getElementById('mainnav');
+window.addEventListener('scroll', function(){ nav.classList.toggle('on', window.scrollY > 60); }, {passive:true});
+
+// ── MOBILE MENU ────────────────────────────────────
+function toggleMenu() {
+  var links = document.querySelector('.navlinks');
+  var cta = document.querySelector('.navcta');
+  if (links.style.display === 'flex') {
+    links.style.display = ''; cta.style.display = '';
+  } else {
+    links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(13,14,16,.98);padding:2rem;gap:1.5rem;z-index:499;border-bottom:1px solid rgba(201,169,110,.1);';
+    cta.style.cssText = 'display:block;position:fixed;top:180px;left:1.5rem;right:1.5rem;text-align:center;z-index:499;padding:1rem;';
+  }
+}
+
+// ── SMOOTH SCROLL ──────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var t = document.querySelector(a.getAttribute('href'));
+    if(t){
+      e.preventDefault();
+      var top = t.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({top:top, behavior:'smooth'});
+    }
+  });
+});
+
+// ── REVEAL ─────────────────────────────────────────
+var rvEls = document.querySelectorAll('.rv');
+function revealAll(){ rvEls.forEach(function(el){ el.classList.add('vis'); }); }
+try {
+  var rvObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('vis'); });
+  }, {threshold:0.05});
+  rvEls.forEach(function(el){ rvObs.observe(el); });
+  // Fallback: reveal everything after 3s in case observer fails
+  setTimeout(revealAll, 3000);
+} catch(e) {
+  // IntersectionObserver not supported - reveal all immediately
+  revealAll();
+}
+
+// ── HERO TEXT ──────────────────────────────────────
+// Show immediately, CSS transition handles the animation
+document.querySelectorAll('.htag,.htitle,.hsub,.hbtns,.hstats,.scrl').forEach(function(el){ el.classList.add('v'); });
+
+// ── FORM ───────────────────────────────────────────
+function submitForm(){
+  var t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); },4000);
+}
+
+
+/* ── NAV active link highlight based on scroll ── */
+(function(){
+  var sections = ['about','services','process','projects','testimonials','contact'];
+  var links = document.querySelectorAll('.navlinks a');
+  function onScroll(){
+    var sy = window.scrollY + 120;
+    var active = '';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= sy) active = id;
+    });
+    links.forEach(function(a){
+      var href = a.getAttribute('href').replace('#','');
+      a.classList.toggle('active', href === active);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+})();
+
+/* ── Animated stat counters ── */
+(function(){
+  var stats = [
+    {el: null, target: 18, suffix: '+', decimals: 0},
+    {el: null, target: 340, suffix: '', decimals: 0},
+    {el: null, target: 100, suffix: '%', decimals: 0},
+  ];
+  var nums = document.querySelectorAll('.hnum');
+  nums.forEach(function(el, i){ if(stats[i]) stats[i].el = el; });
+
+  var started = false;
+  function startCounters(){
+    if(started) return;
+    started = true;
+    stats.forEach(function(s){
+      if(!s.el) return;
+      var start = 0, dur = 2200, t0 = performance.now();
+      function frame(now){
+        var p = Math.min(1,(now-t0)/dur);
+        var ease = 1-Math.pow(1-p,3);
+        var val = Math.round(start + (s.target-start)*ease);
+        s.el.textContent = val + s.suffix;
+        if(p<1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  // Start when hero stats become visible
+  var statsEl = document.querySelector('.hstats');
+  if(statsEl){
+    var ob = new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting){ startCounters(); ob.disconnect(); }
+    },{threshold:0.5});
+    ob.observe(statsEl);
+  }
+  // Also start after 1.5s as fallback
+  setTimeout(startCounters, 1500);
+})();
+
+/* ── Gold particle trail on cursor (desktop only) ── */
+(function(){
+  /* Skip cursor effects on touch devices entirely */
+  if(!window.matchMedia('(pointer:fine)').matches) return;
+  if('ontouchstart' in window) return;
+  var trail = [];
+  var trailMax = 12;
+  for(var i=0;i<trailMax;i++) trail.push({x:-100,y:-100,a:0,r:0});
+  var mouseX = -100, mouseY = -100;
+  var trailIdx = 0;
+
+  document.addEventListener('mousemove', function(e){
+    mouseX = e.clientX; mouseY = e.clientY;
+    // Add particle to trail
+    trail[trailIdx] = {
+      x: e.clientX, y: e.clientY,
+      a: 0.6, r: Math.random()*2+1,
+      vx: (Math.random()-0.5)*1.5,
+      vy: (Math.random()-0.5)*1.5 - 0.5
+    };
+    trailIdx = (trailIdx+1) % trailMax;
+  }, {passive:true});
+
+  // Use a tiny canvas for the trail
+  var tc = document.createElement('canvas');
+  tc.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9997;';
+  document.body.appendChild(tc);
+  var tctx = tc.getContext('2d');
+
+  function resizeTrail(){
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    tc.width  = window.innerWidth  * dpr;
+    tc.height = window.innerHeight * dpr;
+    tc.style.width  = window.innerWidth  + 'px';
+    tc.style.height = window.innerHeight + 'px';
+    tctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resizeTrail();
+  window.addEventListener('resize', resizeTrail, {passive:true});
+
+  function drawTrail(){
+    tctx.clearRect(0,0,tc.width,tc.height);
+    trail.forEach(function(p){
+      if(p.a <= 0.01) return;
+      p.x += p.vx||0; p.y += p.vy||0;
+      p.a *= 0.88;
+      p.r *= 0.96;
+      var g = tctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);
+      g.addColorStop(0,'rgba(201,169,110,'+p.a+')');
+      g.addColorStop(1,'rgba(201,169,110,0)');
+      tctx.fillStyle = g;
+      tctx.beginPath();
+      tctx.arc(p.x,p.y,p.r*3,0,Math.PI*2);
+      tctx.fill();
+    });
+    requestAnimationFrame(drawTrail);
+  }
+  drawTrail();
+})();
+
+/* ── Section number counter badges ── */
+(function(){
+  // Add a subtle animated number to each section eyebrow
+  var eyes = document.querySelectorAll('.eye');
+  eyes.forEach(function(e, i){
+    var badge = document.createElement('span');
+    badge.textContent = String(i+1).padStart(2,'0');
+    badge.style.cssText = 'margin-left:auto;font-size:.55rem;color:rgba(201,169,110,.3);letter-spacing:.1em;font-family:Outfit,sans-serif;';
+    e.appendChild(badge);
+  });
+})();
+
+// ══════════════════════════════════════════════════
+//  CINEMATIC HERO CANVAS
+//  Verified math: building units 0-3 range, scale ~90px/unit
+//  All coordinates Python-verified to land on-screen
+// ══════════════════════════════════════════════════
+
+
+</script>
+
+<script id="blueprint-engine">
+(function(){
+'use strict';
+
+try{
+
+var wrap = document.getElementById('blueprint-wrap');
+if(!wrap){ console.error('blueprint-wrap not found'); return; }
+
+/* ═══════════════════════════════════════════════════
+   NASA-GRADE BLUEPRINT ENGINE
+   Two floor plans + elevation, slow cinematic build,
+   shimmer waves, glowing pen tip, particle FX
+═══════════════════════════════════════════════════ */
+
+var NS = 'http://www.w3.org/2000/svg';
+
+/* ── SVG layer ───────────────────────────────────── */
+var svg = document.createElementNS(NS,'svg');
+svg.setAttribute('viewBox','0 0 1400 880');
+svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;';
+wrap.appendChild(svg);
+
+/* ── Canvas layer (particles + FX) ──────────────── */
+var cv = document.createElement('canvas');
+cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;touch-action:none;';
+wrap.appendChild(cv);
+var ctx = cv.getContext('2d');
+var CW=1, CH=1;
+
+/* ── Resize ──────────────────────────────────────── */
+function resize(){
+  var r = wrap.getBoundingClientRect();
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var w = Math.max(Math.round(r.width)  || window.innerWidth,  100);
+  var h = Math.max(Math.round(r.height) || window.innerHeight, 100);
+  CW = w; CH = h;
+  try{
+    cv.width  = w * dpr;
+    cv.height = h * dpr;
+    cv.style.width  = w + 'px';
+    cv.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }catch(e){ cv.width=w; cv.height=h; }
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(resize,120);},{once:true});
+}else{
+  setTimeout(resize,120);
+}
+window.addEventListener('resize',function(){
+  clearTimeout(window._bprt);
+  window._bprt=setTimeout(function(){ resize(); },150);
+},{passive:true});
+window.addEventListener('orientationchange',function(){
+  clearTimeout(window._bprt);
+  window._bprt=setTimeout(function(){ resize(); },400); /* longer delay for orientation */
+},{passive:true});
+
+/* ── Animation registry ──────────────────────────── */
+var STROKES = []; // {el, len, t0, dur}
+var FADES   = []; // {el, t0, dur, maxO}
+var T0 = null;    // animation epoch (ms)
+
+function rStroke(el,t0,dur){
+  var L=0; try{ L=el.getTotalLength(); }catch(e){}
+  el.setAttribute('stroke-dasharray', L);
+  el.setAttribute('stroke-dashoffset',L);
+  STROKES.push({el:el,len:L,t0:t0,dur:dur||2.5});
+  return el;
+}
+function rFade(el,t0,dur,maxO){
+  el.setAttribute('opacity',0);
+  FADES.push({el:el,t0:t0,dur:dur||1.4,maxO:maxO||0.9});
+  return el;
+}
+
+/* ── SVG helpers ─────────────────────────────────── */
+function E(tag,attrs,parent){
+  var e=document.createElementNS(NS,tag);
+  for(var k in attrs) if(attrs.hasOwnProperty(k)) e.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function P(d,s,w,t0,dur,p){
+  return rStroke(E('path',{d:d,fill:'none',stroke:s,'stroke-width':w,
+    'stroke-linecap':'round','stroke-linejoin':'round'},p||svg),t0,dur);
+}
+function Ln(x1,y1,x2,y2,s,w,t0,dur,p){
+  return P('M'+x1+' '+y1+' L'+x2+' '+y2,s,w,t0,dur,p);
+}
+function Rc(x,y,w,h,s,lw,t0,dur,p){
+  return P('M'+x+' '+y+' h'+w+' v'+h+' h-'+w+' Z',s,lw,t0,dur,p);
+}
+function Ci(cx,cy,r,s,w,t0,dur,p){
+  return P('M'+(cx-r)+' '+cy+' a'+r+','+r+' 0 1 0 '+(r*2)+',0 a'+r+','+r+' 0 1 0 -'+(r*2)+',0',s,w,t0,dur,p);
+}
+function Tx(str,x,y,sz,fill,t0,anchor,ls,dur,p){
+  var e=E('text',{x:x,y:y,'font-size':sz,'font-family':'Outfit,sans-serif',
+    'font-weight':'300','letter-spacing':ls||'2',fill:fill,'text-anchor':anchor||'middle'},p||svg);
+  e.textContent=str;
+  return rFade(e,t0,dur||1.2,1);
+}
+
+/* ── Colours ─────────────────────────────────────── */
+var C1='rgba(210,238,255,0.95)';  // primary walls — super crisp white-blue
+var C2='rgba(165,210,252,0.80)';  // secondary walls
+var C3='rgba(120,178,238,0.55)';  // detail lines
+var C4='rgba(90,152,220,0.32)';   // furniture / thin
+var CD='rgba(100,195,255,0.75)';  // dimension lines
+var CT='rgba(225,245,255,0.98)';  // titles
+var CL='rgba(175,222,255,0.82)';  // labels
+var CL2='rgba(125,188,242,0.55)'; // small labels
+var CG='rgba(201,169,110,0.78)';  // gold accent
+var CR='rgba(255,165,105,0.60)';  // section marker red-orange
+
+/* ── DEFS: background + grids ────────────────────── */
+var defs=E('defs',{},svg);
+
+// Deep navy paper gradient
+var bgG=E('radialGradient',{id:'bgGrad',cx:'65%',cy:'45%',r:'65%'},defs);
+E('stop',{offset:'0%',  'stop-color':'#0B1D3A'},bgG);
+E('stop',{offset:'55%', 'stop-color':'#071222'},bgG);
+E('stop',{offset:'100%','stop-color':'#040C1A'},bgG);
+E('rect',{x:0,y:0,width:1440,height:900,fill:'url(#bgGrad)'},svg);
+
+// Fine 1m grid
+var gF=E('pattern',{id:'gFine',x:0,y:0,width:36,height:36,patternUnits:'userSpaceOnUse'},defs);
+E('path',{d:'M36 0L0 0 0 36',fill:'none',stroke:'rgba(100,158,225,0.11)','stroke-width':'0.4'},gF);
+// 5m grid
+var gB=E('pattern',{id:'gBig',x:0,y:0,width:180,height:180,patternUnits:'userSpaceOnUse'},defs);
+E('path',{d:'M180 0L0 0 0 180',fill:'none',stroke:'rgba(110,168,232,0.22)','stroke-width':'0.9'},gB);
+// Apply grids only to right 65% — never fights left-side text
+E('rect',{x:510,y:0,width:930,height:900,fill:'url(#gBig)'},svg);
+E('rect',{x:510,y:0,width:930,height:900,fill:'url(#gFine)'},svg);
+
+// Left vignette — protects text
+var lGr=E('linearGradient',{id:'lVig',x1:'0',y1:'0',x2:'1',y2:'0'},defs);
+E('stop',{offset:'0%',  'stop-color':'rgba(5,9,20,1.00)'},lGr);
+E('stop',{offset:'30%', 'stop-color':'rgba(5,9,20,0.99)'},lGr);
+E('stop',{offset:'44%', 'stop-color':'rgba(5,9,20,0.92)'},lGr);
+E('stop',{offset:'56%', 'stop-color':'rgba(5,9,20,0.55)'},lGr);
+E('stop',{offset:'68%', 'stop-color':'rgba(5,9,20,0.12)'},lGr);
+E('stop',{offset:'100%','stop-color':'rgba(5,9,20,0)'},lGr);
+E('rect',{x:0,y:0,width:1440,height:900,fill:'url(#lVig)'},svg);
+
+/* ════════════════════════════════════════════════
+   PLAN A: GROUND FLOOR
+   Origin (440,68), Scale 48px/m
+   House: 14m × 9m → 672px × 432px
+════════════════════════════════════════════════ */
+var AX=530, AY=128, AS=40;
+function ax(m){ return AX+m*AS; }
+function ay(m){ return AY+m*AS; }
+
+/* timing — everything is slow and deliberate */
+var t=0;
+
+/* drawing border */
+Ln(515,52, 1385,52,  'rgba(155,212,255,0.28)',0.9, t,3); 
+Ln(515,858,1385,858, 'rgba(155,212,255,0.28)',0.9, t,3);
+Ln(515,52, 515,858,  'rgba(155,212,255,0.20)',0.7, t,3);
+Ln(1385,52,1385,858, 'rgba(155,212,255,0.20)',0.7, t,3);
+t=0.5;
+
+/* plan titles */
+Tx('GROUND FLOOR PLAN', ax(7), AY-38, 11, CT, t, 'middle','3', 1.5); t+=0.8;
+Ln(ax(0),AY-26,ax(14),AY-26,'rgba(160,215,255,0.25)',0.6,t,2); t+=0.5;
+Tx('SCALE 1:50  ·  DWG NO. CBR-2024-GF-001', ax(7), AY-14, 7, CL2, t,'middle','2',1.2); t+=1.0;
+
+/* ── OUTER WALLS — the hero stroke ────────────── */
+/* Each side drawn separately = four gorgeous strokes */
+Ln(ax(0),ay(0), ax(14),ay(0),  C1,5.5, t,    2.8); /* north */
+Ln(ax(14),ay(0),ax(14),ay(9),  C1,5.5, t+0.5,2.2); /* east  */
+Ln(ax(14),ay(9),ax(0), ay(9),  C1,5.5, t+1.1,2.8); /* south */
+Ln(ax(0), ay(9),ax(0), ay(0),  C1,5.5, t+1.6,2.2); /* west  */
+t+=2.6;
+
+/* wall thickness inner face */
+var off=5;
+Ln(ax(0)+off, ay(0)+off, ax(14)-off,ay(0)+off,  C3,0.7, t,2.5);
+Ln(ax(14)-off,ay(0)+off, ax(14)-off,ay(9)-off,  C3,0.7, t+0.2,2.0);
+Ln(ax(14)-off,ay(9)-off, ax(0)+off, ay(9)-off,  C3,0.7, t+0.5,2.5);
+Ln(ax(0)+off, ay(9)-off, ax(0)+off, ay(0)+off,  C3,0.7, t+0.7,2.0);
+t+=2.0;
+
+/* ── INNER WALLS ───────────────────────────────── */
+Ln(ax(5),  ay(0),   ax(5),  ay(6.5), C2,3.0, t,      2.0);
+Ln(ax(5),  ay(5),   ax(14), ay(5),   C2,3.0, t+0.35, 1.8);
+Ln(ax(0),  ay(7.2), ax(5),  ay(7.2), C2,3.0, t+0.65, 1.0);
+Ln(ax(3.5),ay(7.2), ax(3.5),ay(9),   C2,3.0, t+0.85, 0.8);
+Ln(ax(9),  ay(0),   ax(9),  ay(5),   C2,3.0, t+1.05, 1.5);
+Ln(ax(12), ay(0),   ax(12), ay(3.2), C2,3.0, t+1.28, 0.9);
+Ln(ax(12), ay(3.2), ax(14), ay(3.2), C2,3.0, t+1.45, 0.6);
+Ln(ax(5),  ay(6.5), ax(8.5),ay(6.5), C2,3.0, t+1.60, 0.9);
+Ln(ax(8.5),ay(6.5), ax(8.5),ay(9),   C2,3.0, t+1.78, 0.7);
+t+=2.6;
+
+/* ── WINDOWS (3-line blueprint style) ─────────── */
+function win(x1,y1,x2,y2,t0){
+  var dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy)||1;
+  var nx=-dy/l*5, ny=dx/l*5;
+  /* erase wall */
+  P('M'+x1+' '+y1+' L'+x2+' '+y2,'rgba(7,14,28,1)',12,t0,0.1);
+  Ln(x1,y1,x2,y2,             C1,  2.0,t0+0.08,0.65);
+  Ln(x1+nx,y1+ny,x2+nx,y2+ny, C2,  0.9,t0+0.12,0.60);
+  Ln(x1-nx,y1-ny,x2-nx,y2-ny, C2,  0.9,t0+0.12,0.60);
+}
+win(ax(.4), ay(9),   ax(1.7), ay(9),   t);
+win(ax(3.1),ay(9),   ax(4.5), ay(9),   t+0.12);
+win(ax(0),  ay(1.0), ax(0),   ay(2.7), t+0.22);
+win(ax(0),  ay(3.6), ax(0),   ay(5.2), t+0.32);
+win(ax(14), ay(.8),  ax(14),  ay(2.4), t+0.42);
+win(ax(14), ay(5.8), ax(14),  ay(7.5), t+0.52);
+win(ax(5.5),ay(0),   ax(7.1), ay(0),   t+0.62);
+win(ax(9.8),ay(0),   ax(11.5),ay(0),   t+0.72);
+t+=1.6;
+
+/* ── DOORS ─────────────────────────────────────── */
+function door(px,py,qx,qy,sw,t0){
+  var dw=Math.sqrt((qx-px)*(qx-px)+(qy-py)*(qy-py));
+  var adx=qx-px,ady=qy-py;
+  var ex=(sw===1)?px-ady:px+ady;
+  var ey=(sw===1)?py+adx:py-adx;
+  P('M'+px+' '+py+' L'+qx+' '+qy,'rgba(7,14,28,1)',12,t0,0.08);
+  Ln(px,py,qx,qy, C1,1.5,t0+0.06,0.50);
+  P('M'+qx+' '+qy+' A'+dw+','+dw+' 0 0 '+sw+' '+ex+','+ey, C2,1.1,t0+0.12,0.85);
+}
+/* front door */
+P('M'+ax(6.8)+' '+ay(9)+' L'+ax(8)+' '+ay(9),'rgba(7,14,28,1)',12,t,0.08);
+Ln(ax(6.8),ay(9),ax(6.8),ay(9)-AS*1.2, C1,1.5,t+0.06,0.55);
+P('M'+ax(6.8)+' '+ay(9)+' A'+(AS*1.2)+','+(AS*1.2)+' 0 0 1 '+ax(8)+' '+ay(9),
+  C2,1.1,t+0.12,0.75);
+door(ax(5),ay(4.2), ax(5),ay(5.2),   0, t+0.35);
+door(ax(5),ay(6.0), ax(5),ay(7.0),   1, t+0.55);
+door(ax(7.5),ay(6.5),ax(8.4),ay(6.5),0, t+0.72);
+door(ax(12),ay(1.8), ax(12),ay(2.8), 1, t+0.90);
+door(ax(8.5),ay(7.8),ax(8.5),ay(8.7),0, t+1.08);
+t+=2.0;
+
+/* ── FURNITURE (fine weight) ───────────────────── */
+/* living room */
+Rc(ax(.28),ay(.32),  AS*3.5,AS*.85, C4,.65, t,      1.2);
+Rc(ax(.28),ay(.32),  AS*.85,AS*2.3, C4,.65, t+0.15, 1.0);
+Rc(ax(1.5), ay(1.9), AS*1.8,AS*.95, C4,.55, t+0.28, 0.9);
+Rc(ax(3.6), ay(.38), AS*1.1,AS*1.1, C4,.55, t+0.40, 0.7);
+Rc(ax(.28), ay(4.6), AS*4.4,AS*.42, C4,.50, t+0.52, 0.8);
+/* kitchen units */
+Ln(ax(5),ay(.25),ax(9),ay(.25),   C4,.55, t+0.62,0.9);
+Ln(ax(13.75),ay(.25),ax(13.75),ay(4.75), C4,.55, t+0.72,0.9);
+/* island */
+Rc(ax(5.5),ay(.95), AS*3.2,AS*1.7, C4,.60, t+0.82,1.0);
+Ci(ax(6.4),ay(1.5), AS*.22, C4,.50, t+0.95,0.5);
+Ci(ax(7.4),ay(1.5), AS*.22, C4,.50, t+1.02,0.5);
+Ci(ax(6.4),ay(.98), AS*.22, C4,.50, t+1.09,0.5);
+Ci(ax(7.4),ay(.98), AS*.22, C4,.50, t+1.16,0.5);
+/* dining */
+Rc(ax(9.5),ay(.6),AS*3.1,AS*2.1, C4,.60, t+1.22,1.0);
+[0,1,2].forEach(function(i){ Rc(ax(9.55+i),ay(.18),AS*.62,AS*.52,C4,.45,t+1.32+i*.08,.4); });
+[0,1,2].forEach(function(i){ Rc(ax(9.55+i),ay(2.78),AS*.62,AS*.52,C4,.45,t+1.58+i*.08,.4); });
+/* WC */
+Rc(ax(12.2),ay(.25),AS*.75,AS*1.4, C4,.50, t+1.80,.5);
+Rc(ax(13.05),ay(.22),AS*1.35,AS*.85,C4,.45,t+1.92,.5);
+Ci(ax(13.7),ay(2.0), AS*.38, C4,.45, t+2.02,.4);
+/* utility */
+Rc(ax(.28),ay(7.5), AS*.9,AS*.9, C4,.45, t+2.12,.4);
+Rc(ax(1.32),ay(7.5),AS*.9,AS*.9, C4,.45, t+2.20,.4);
+/* study */
+Rc(ax(5.3),ay(7.1), AS*2.6,AS*1.2,C4,.55, t+2.28,.6);
+Ci(ax(6.6),ay(8.85),AS*.55, C4,.50, t+2.40,.5);
+t+=3.2;
+
+/* ── DIMENSION LINES ───────────────────────────── */
+function dim(ax1,ay1,ax2,ay2,lbl,t0){
+  var dx=ax2-ax1,dy=ay2-ay1,L=Math.sqrt(dx*dx+dy*dy)||1;
+  var nx=-dy/L*10,ny=dx/L*10;
+  Ln(ax1,ay1,ax2,ay2, CD,.85,t0,1.2);
+  Ln(ax1+nx,ay1+ny,ax1-nx,ay1-ny, CD,.9,t0+0.15,.3);
+  Ln(ax2+nx,ay2+ny,ax2-nx,ay2-ny, CD,.9,t0+0.15,.3);
+  Ln(ax1,ay1,ax1-ny*.5,ay1+nx*.5, 'rgba(80,168,238,0.30)',.5,t0,.8);
+  Ln(ax2,ay2,ax2-ny*.5,ay2+nx*.5, 'rgba(80,168,238,0.30)',.5,t0,.8);
+  Tx(lbl,(ax1+ax2)/2-ny*2,(ay1+ay2)/2+nx*2,8,CD,t0+0.25,'middle','1.5',1.0);
+}
+dim(ax(0),ay(-1.3),ax(14),ay(-1.3),'14 000',t);      t+=0.3;
+dim(ax(15.2),ay(0),ax(15.2),ay(9),'9 000',t);        t+=0.3;
+dim(ax(0),ay(10.2),ax(5),ay(10.2),'5 000',t);        t+=0.2;
+dim(ax(5),ay(10.2),ax(9),ay(10.2),'4 000',t);        t+=0.2;
+dim(ax(9),ay(10.2),ax(14),ay(10.2),'5 000',t);       t+=0.2;
+t+=0.6;
+
+/* ── ROOM LABELS ───────────────────────────────── */
+[
+  [ax(2.5),ay(3.0),'LIVING ROOM', 11,CT],
+  [ax(2.5),ay(3.7),'26.8 m²',     8, CL2],
+  [ax(7.0),ay(1.9),'KITCHEN',     11,CT],
+  [ax(11.5),ay(3.4),'DINING',     11,CT],
+  [ax(11.5),ay(4.05),'16.2 m²',   8, CL2],
+  [ax(2.0),ay(8.3),'HALL',         9, CL],
+  [ax(6.5),ay(8.2),'UTILITY',      9, CL],
+  [ax(13.2),ay(1.85),'WC',         9, CL],
+  [ax(7.0),ay(8.1),'STUDY',        9, CL],
+].forEach(function(r,i){
+  Tx(r[2],r[0],r[1],r[3],r[4], t+i*0.18,'middle','2',1.4);
+});
+t+=2.2;
+
+/* north arrow */
+var naX=ax(14)+75,naY=AY+58;
+Ci(naX,naY,26, 'rgba(155,212,252,0.40)',1.1, t,1.0);
+Ln(naX,naY+23,naX,naY-23, 'rgba(195,232,255,0.90)',2.0, t+0.15,.6);
+P('M'+naX+','+(naY-23)+' L'+(naX-10)+','+(naY+6)+' L'+naX+','+(naY-5)+' L'+(naX+10)+','+(naY+6)+' Z',
+  'rgba(195,232,255,0.70)',0.5,t+0.22,.6);
+P('M'+naX+','+(naY-23)+' L'+(naX-10)+','+(naY+6)+' L'+naX+','+(naY-5)+' Z',
+  'rgba(195,232,255,0.30)',0,t+0.22,.6);
+Tx('N',naX,naY-34,12,'rgba(215,242,255,0.95)',t+0.32,'middle','3',1.0);
+t+=1.2;
+
+/* section cut A-A */
+E('line',{x1:ax(0)-32,y1:ay(4.5),x2:ax(14)+32,y2:ay(4.5),
+  stroke:CR,'stroke-width':'1.0','stroke-dasharray':'14 6'},svg);
+Tx('A',ax(0)-44,ay(4.5)+4, 10,CR, t,'middle','2',0.9);
+Tx('A',ax(14)+44,ay(4.5)+4,10,CR, t,'middle','2',0.9);
+P('M'+(ax(0)-32)+' '+(ay(4.5)-8)+' L'+(ax(0)-32)+' '+(ay(4.5)+8)+' L'+(ax(0)-18)+' '+ay(4.5)+' Z',
+  CR,0,t+0.1,.4);
+t+=0.8;
+
+/* detail callout bubbles */
+function callout(cx,cy,n,t0){
+  Ci(cx,cy,14,'rgba(135,202,255,0.42)',1.0,t0,0.7);
+  Tx(n,cx,cy+4.5,8,'rgba(180,225,255,0.75)',t0+0.12,'middle','1',0.8);
+}
+callout(ax(0)-12,ay(2.3),'1',t);
+callout(ax(7.4),ay(9)+16,'2',t+0.2);
+callout(ax(13.5),ay(-.85),'3',t+0.4);
+t+=1.0;
+
+/* ══════════════════════════════════════════════════
+   PLAN B: FIRST FLOOR
+   Origin (440,510), same scale
+══════════════════════════════════════════════════ */
+var BX=530, BY=520, BS=40;
+function bx(m){ return BX+m*BS; }
+function by(m){ return BY+m*BS; }
+
+Tx('FIRST FLOOR PLAN',bx(7),BY-38,11,CT, t,'middle','3',1.5); t+=0.8;
+Ln(bx(0),BY-26,bx(14),BY-26,'rgba(160,215,255,0.25)',0.6,t,2); t+=0.5;
+Tx('SCALE 1:50',bx(7),BY-14,7,CL2,t,'middle','2',1.2); t+=0.8;
+
+/* outer walls */
+Ln(bx(0),by(0), bx(14),by(0),  C1,5.5, t,      2.8);
+Ln(bx(14),by(0),bx(14),by(7.2),C1,5.5, t+0.5,  2.0);
+Ln(bx(14),by(7.2),bx(0),by(7.2),C1,5.5,t+0.95, 2.8);
+Ln(bx(0),by(7.2),bx(0),by(0),  C1,5.5, t+1.4,  2.0);
+t+=2.6;
+
+/* inner face */
+Ln(bx(0)+off,by(0)+off, bx(14)-off,by(0)+off, C3,.7,t,2.5);
+Ln(bx(14)-off,by(0)+off,bx(14)-off,by(7.2)-off,C3,.7,t+0.2,2.0);
+Ln(bx(14)-off,by(7.2)-off,bx(0)+off,by(7.2)-off,C3,.7,t+0.5,2.5);
+Ln(bx(0)+off,by(7.2)-off,bx(0)+off,by(0)+off,C3,.7,t+0.7,2.0);
+t+=2.0;
+
+/* inner walls */
+Ln(bx(5),by(0),bx(5),by(7.2),   C2,3.0, t,      1.9);
+Ln(bx(5),by(3.8),bx(14),by(3.8),C2,3.0, t+0.35, 1.8);
+Ln(bx(9),by(0),bx(9),by(3.8),   C2,3.0, t+0.65, 1.2);
+Ln(bx(11),by(3.8),bx(11),by(7.2),C2,3.0,t+0.88, 1.0);
+/* en-suite */
+Ln(bx(5),by(2.2),bx(7.2),by(2.2),C2,2.5,t+1.1,  0.7);
+/* bathroom */
+Rc(bx(11),by(3.8),BS*2.2,BS*2.2, C2,2.5,t+1.25, 0.8);
+t+=2.2;
+
+/* windows first floor */
+win(bx(0),by(1.0),bx(0),by(2.6), t);
+win(bx(0),by(3.8),bx(0),by(5.4), t+0.12);
+win(bx(14),by(.8),bx(14),by(2.3),t+0.22);
+win(bx(14),by(4.5),bx(14),by(6.0),t+0.32);
+win(bx(1.5),by(0),bx(3.0),by(0), t+0.42);
+win(bx(9.5),by(0),bx(11.2),by(0),t+0.52);
+t+=1.4;
+
+/* doors first floor */
+door(bx(5),by(3.0),bx(5),by(4.0),0,t);
+door(bx(5),by(5.2),bx(5),by(6.2),1,t+0.3);
+door(bx(8.5),by(3.8),bx(9.4),by(3.8),0,t+0.6);
+door(bx(11),by(1.8),bx(11),by(2.8),1,t+0.9);
+door(bx(11),by(5.5),bx(11),by(6.5),0,t+1.1);
+t+=1.8;
+
+/* furniture first floor */
+/* master bed */
+Rc(bx(.28),by(.28),BS*2.3,BS*1.9, C4,.60, t,      1.0);
+Rc(bx(.48),by(.36),BS*1.9,BS*.28, C4,.45, t+0.15, .5); /* pillow */
+/* wardrobe */
+Rc(bx(.22),by(2.65),BS*3.4,BS*.75,C4,.55, t+0.25, .8);
+Ln(bx(1.9),by(2.65),bx(1.9),by(3.4),C4,.40,t+0.35,.5);
+/* bed 2 */
+Rc(bx(5.2),by(.28),BS*1.85,BS*1.7,C4,.60,t+0.42, .8);
+/* bed 3 */
+Rc(bx(5.2),by(4.1),BS*1.85,BS*1.7,C4,.60,t+0.58, .8);
+/* bed 4 */
+Rc(bx(9.3),by(4.1),BS*2.2,BS*1.7, C4,.60,t+0.72, .8);
+/* bathroom */
+Rc(bx(11.2),by(4.05),BS*.7,BS*1.1,C4,.50,t+0.85, .4);
+Rc(bx(12.0),by(4.0), BS*1.3,BS*.7,C4,.45,t+0.95, .4);
+Ci(bx(12.6),by(5.6), BS*.42, C4,.48,t+1.05, .4);
+/* en-suite */
+Rc(bx(5.15),by(.22),BS*.7,BS*1.2,C4,.45,t+1.15, .4);
+t+=2.0;
+
+/* labels */
+[
+  [bx(2.5),by(2.0),'MASTER BEDROOM',10,CT],
+  [bx(7.0),by(2.0),'BEDROOM 2',      10,CT],
+  [bx(7.0),by(5.5),'BEDROOM 3',      10,CT],
+  [bx(9.8),by(5.5),'BEDROOM 4',      10,CT],
+  [bx(2.0),by(6.3),'LANDING',         9,CL],
+  [bx(6.2),by(1.4),'EN-SUITE',        8,CL],
+  [bx(12.5),by(5.2),'BATH',           9,CL],
+].forEach(function(r,i){
+  Tx(r[2],r[0],r[1],r[3],r[4],t+i*0.18,'middle','2',1.3);
+});
+t+=1.6;
+
+/* ══════════════════════════════════════════════════
+   ELEVATION: FRONT FACADE
+   Left column — elegant house drawing
+══════════════════════════════════════════════════ */
+/* elevation runs in parallel (lower t offset) */
+var et=5.5; /* starts while inner walls draw */
+
+var EX=440,EY=BY-350,EW=380,EH=215;
+/* Note: elevation sits between the two plans in the left area
+   but keep it right of the text — start at EX=440 */
+/* Actually put elevation to far right as a third column */
+var EX2=1058,EY2=275,EW2=300,EH2=165;
+
+Tx('FRONT ELEVATION',EX2+EW2/2,EY2-20,9,CT, et,'middle','3',1.4); et+=0.6;
+Ln(EX2-18,EY2+EH2,EX2+EW2+18,EY2+EH2,'rgba(160,218,255,0.70)',2.8,et,1.0); et+=0.3;
+
+/* house profile */
+P('M'+EX2+' '+(EY2+EH2)+
+  ' L'+EX2+' '+EY2+
+  ' L'+(EX2+EW2/2)+' '+(EY2-62)+
+  ' L'+(EX2+EW2)+' '+EY2+
+  ' L'+(EX2+EW2)+' '+(EY2+EH2),
+  C1,3.0,et,2.5); et+=0.5;
+
+/* chimneys */
+Rc(EX2+48,EY2-98,28,72,  C1,2.0,et,.55); et+=0.1;
+Ln(EX2+44,EY2-100,EX2+80,EY2-100, C1,2.2,et,.3); et+=0.08;
+Rc(EX2+220,EY2-85,26,67, C1,2.0,et,.50); et+=0.1;
+Ln(EX2+216,EY2-87,EX2+250,EY2-87, C1,2.2,et,.28); et+=0.08;
+
+/* first floor datum */
+Ln(EX2,EY2+EH2/2,EX2+EW2,EY2+EH2/2,'rgba(100,172,232,0.30)',.7,et,.9); et+=0.12;
+Tx('FL +3600',EX2-6,EY2+EH2/2-4,6,'rgba(90,168,228,0.55)',et,'end','1',.8); et+=0.1;
+Tx('FL +0.000',EX2-6,EY2+EH2+5, 6,'rgba(90,168,228,0.55)',et,'end','1',.8); et+=0.1;
+
+/* ground floor windows */
+var gwL=[EX2+10,EX2+88,EX2+170,EX2+253];
+gwL.forEach(function(wx,i){
+  Rc(wx,EY2+EH2/2+10,58,68, C1,1.5,et+i*.10,.55);
+  Ln(wx+29,EY2+EH2/2+10,wx+29,EY2+EH2/2+78, C3,.6,et+i*.10+.08,.32);
+  Ln(wx,EY2+EH2/2+44,wx+58,EY2+EH2/2+44,    C3,.6,et+i*.10+.08,.32);
+  Ln(wx-4,EY2+EH2/2+81,wx+62,EY2+EH2/2+81,  C1,1.8,et+i*.10+.12,.25);
+  Ln(wx+8,EY2+EH2/2+14,wx+24,EY2+EH2/2+30,  'rgba(210,238,255,0.10)',.8,et+i*.10+.15,.22);
+}); et+=0.65;
+
+/* first floor windows */
+var fwL=[EX2+18,EX2+94,EX2+175,EX2+256];
+fwL.forEach(function(wx,i){
+  Rc(wx,EY2+20,50,56,  C1,1.4,et+i*.09,.50);
+  Ln(wx+25,EY2+20,wx+25,EY2+76, C3,.5,et+i*.09+.07,.28);
+  Ln(wx,EY2+48,wx+50,EY2+48,    C3,.5,et+i*.09+.07,.28);
+  Ln(wx-3,EY2+79,wx+53,EY2+79,  C1,1.6,et+i*.09+.11,.22);
+}); et+=0.55;
+
+/* front door */
+var fdx=EX2+EW2/2-26,fdy=EY2+EH2/2+10,fdw=52,fdh=EH2/2-10;
+Rc(fdx,fdy,fdw,fdh, C1,2.2,et,.55); et+=0.1;
+Ln(fdx+fdw/2,fdy,fdx+fdw/2,fdy+fdh, C3,.9,et,.35); et+=0.06;
+P('M'+fdx+' '+fdy+' A'+(fdw/2)+','+(fdw/2*.55)+' 0 0 1 '+(fdx+fdw)+' '+fdy,C2,1.2,et,.45); et+=0.08;
+Ln(fdx-10,fdy+fdh+3,fdx+fdw+10,fdy+fdh+3,  C1,2.5,et,.3); et+=0.05;
+Ln(fdx-16,fdy+fdh+10,fdx+fdw+16,fdy+fdh+10,C1,2.0,et,.28); et+=0.05;
+Ln(fdx-22,fdy+fdh+17,fdx+fdw+22,fdy+fdh+17,C1,1.6,et,.26); et+=0.05;
+
+/* roof tiles */
+for(var ri=1;ri<5;ri++){
+  var spread=ri/5;
+  Ln(EX2+EW2/2-EW2*spread/2,EY2-62+ri*17,
+     EX2+EW2/2+EW2*spread/2,EY2-62+ri*17,
+     'rgba(110,175,232,0.22)',.7,et+ri*.08,.55);
+}
+et+=0.45;
+
+/* elevation dims */
+Ln(EX2-28,EY2,EX2-28,EY2+EH2,CD,.8,et,.9);
+Ln(EX2-35,EY2,EX2-20,EY2,CD,.8,et+.1,.22);
+Ln(EX2-35,EY2+EH2,EX2-20,EY2+EH2,CD,.8,et+.1,.22);
+Tx('8 200',EX2-42,(EY2+EY2+EH2)/2,6.5,CD,et+.15,'middle','1',.9);
+Ln(EX2,EY2+EH2+30,EX2+EW2,EY2+EH2+30,CD,.8,et+.28,.9);
+Ln(EX2,EY2+EH2+23,EX2,EY2+EH2+37,CD,.8,et+.38,.22);
+Ln(EX2+EW2,EY2+EH2+23,EX2+EW2,EY2+EH2+37,CD,.8,et+.38,.22);
+Tx('14 000',EX2+EW2/2,EY2+EH2+44,6.5,CD,et+.45,'middle','1',.9);
+
+/* ══════════════════════════════════════════════════
+   TITLE BLOCK + DETAILS
+══════════════════════════════════════════════════ */
+var tb=t+0.5;
+
+/* right info panel */
+var rx=ax(14)+48,ry=AY+160;
+Ln(rx,ry-14,rx+118,ry-14,'rgba(145,208,255,0.35)',.9,tb,.8);
+Tx('COASTAL BESPOKE',   rx+59,ry,     7.5,'rgba(185,228,255,0.65)',tb+0.1,'middle','2',.9);
+Tx('RENOVATIONS',       rx+59,ry+13,  7.5,'rgba(185,228,255,0.65)',tb+0.1,'middle','2',.9);
+Tx('RAMSGATE · KENT',   rx+59,ry+27,  6,  'rgba(125,185,240,0.42)',tb+0.2,'middle','1',.9);
+Ln(rx,ry+37,rx+118,ry+37,'rgba(100,165,220,0.25)',.6,tb+0.3,.6);
+Tx('GF PLAN + FF PLAN',rx+59,ry+52,  7,  'rgba(165,218,255,0.58)',tb+0.38,'middle','2',.9);
+Tx('+ FRONT ELEVATION', rx+59,ry+65,  7,  'rgba(165,218,255,0.58)',tb+0.38,'middle','2',.9);
+Ln(rx,ry+76,rx+118,ry+76,'rgba(100,165,220,0.22)',.5,tb+0.46,.5);
+Tx('CBR-GF-FF-001',     rx+59,ry+92,  9,  'rgba(185,228,255,0.72)',tb+0.54,'middle','2',.9);
+Tx('SCALE 1:50',        rx+59,ry+108, 6.5,'rgba(135,195,245,0.48)',tb+0.62,'middle','1',.9);
+Ln(rx,ry+118,rx+118,ry+118,'rgba(100,165,220,0.22)',.5,tb+0.68,.4);
+Tx('REV A · NOV 2024',  rx+59,ry+132, 6,  'rgba(145,202,248,0.48)',tb+0.74,'middle','1',.9);
+Tx('STATUS: PLANNING',  rx+59,ry+145, 6,  'rgba(145,202,248,0.48)',tb+0.80,'middle','1',.9);
+Ln(rx,ry+156,rx+118,ry+156,'rgba(100,165,220,0.22)',.5,tb+0.86,.4);
+Tx('DO NOT SCALE',      rx+59,ry+170, 5.5,'rgba(85,148,215,0.30)',tb+0.90,'middle','1',.8);
+
+/* bottom title bar */
+Ln(515,828,1385,828,'rgba(145,208,255,0.28)',.8,tb,1.4);
+Ln(800,828,800,856, 'rgba(105,168,222,0.20)',.5,tb+0.2,.5);
+Ln(1110,828,1110,856,'rgba(105,168,222,0.20)',.5,tb+0.2,.5);
+Tx('COASTAL BESPOKE RENOVATIONS',  610,845,7.5,'rgba(175,225,255,0.60)',tb+0.3,'middle','2',.9);
+Tx('DWG: CBR-2024-GF-FF-001',      950,845,7,  'rgba(135,195,242,0.45)',tb+0.4,'middle','2',.9);
+Tx('REV A  ·  PLANNING ISSUE',     1262,845,7, 'rgba(135,195,242,0.45)',tb+0.5,'middle','2',.9);
+Tx('DRAWN: J.HARRISON  ·  CHK: M.COLE  ·  DATE: NOV 2024',
+   920,863,5.5,'rgba(90,152,220,0.28)',tb+0.6,'middle','1',.8);
+
+/* ═══════════════════════════════════════════════
+   ANIMATION TICK — SVG
+═══════════════════════════════════════════════ */
+function svgTick(now){
+  if(!T0) T0=now;
+  var e=(now-T0)/1000;
+  /* quintic ease-out — buttery smooth */
+  STROKES.forEach(function(s){
+    if(s.done) return;
+    if(e<s.t0) return;
+    var p=Math.min(1,(e-s.t0)/s.dur);
+    var ep=1-Math.pow(1-p,5);
+    s.el.setAttribute('stroke-dashoffset',s.len*(1-ep));
+    if(p>=1) s.done=true;
+  });
+  FADES.forEach(function(s){
+    if(s.done) return;
+    if(e<s.t0) return;
+    var p=Math.min(1,(e-s.t0)/s.dur);
+    var ep=1-Math.pow(1-p,3);
+    s.el.setAttribute('opacity',ep*s.maxO);
+    if(p>=1) s.done=true;
+  });
+  requestAnimationFrame(svgTick);
+}
+requestAnimationFrame(svgTick);
+
+/* ═══════════════════════════════════════════════
+   CANVAS PARTICLE + FX ENGINE
+═══════════════════════════════════════════════ */
+var mX=0.65,mY=0.5;
+document.addEventListener('mousemove',function(e){mX=e.clientX/CW;mY=e.clientY/CH;},{passive:true});
+document.addEventListener('touchmove',function(e){
+  if(e.touches[0]){mX=e.touches[0].clientX/CW;mY=e.touches[0].clientY/CH;}
+},{passive:true});
+
+/* dust particles — pale blue */
+var DUST=[];
+for(var i=0;i<120;i++) DUST.push({
+  nx:0.30+Math.random()*0.68,ny:Math.random(),
+  vy:-(Math.random()*0.00009+0.000018),
+  vx:(Math.random()-0.5)*0.000042,
+  r:Math.random()*1.15+0.1,
+  a:Math.random()*0.30+0.04,
+  ph:Math.random()*6.28,sp:0.003+Math.random()*0.016
+});
+
+/* gold sparks */
+var SPARKS=[];
+for(var j=0;j<60;j++) SPARKS.push({
+  nx:0.34+Math.random()*0.62,ny:0.08+Math.random()*0.88,
+  vx:(Math.random()-0.5)*0.00020,vy:-(Math.random()*0.0007+0.00008),
+  r:Math.random()*1.3+0.18,a:Math.random()*0.26+0.04,
+  ph:Math.random()*6.28,life:Math.random(),decay:Math.random()*0.005+0.0018
+});
+
+/* glow pulses */
+var GLOWS=[];
+function addGlow(gx,gy,blue,sz){
+  GLOWS.push({x:gx,y:gy,r:0,mr:sz||(Math.random()*42+24),a:0.55,blue:blue!==false});
+}
+
+/* shimmer waves — fire between plan sections */
+var WAVES=[
+  {t:4.0, fired:false,x:-1,a:0,done:false},   /* between outer walls done & inner walls */
+  {t:10.0,fired:false,x:-1,a:0,done:false},   /* windows */
+  {t:16.5,fired:false,x:-1,a:0,done:false},   /* furniture */
+  {t:22.0,fired:false,x:-1,a:0,done:false},   /* dims + labels */
+  {t:28.5,fired:false,x:-1,a:0,done:false},   /* second plan */
+  {t:36.0,fired:false,x:-1,a:0,done:false},   /* elevation + finish */
+];
+
+var penX=CW*0.6,penY=CH*0.35;
+var psX=CW*0.6, psY=CH*0.35; /* smoothed */
+var FR=0,PST=null,TOTAL=42;
+
+function canvasDraw(now){
+  FR++;
+  if(!PST) PST=now;
+  var elapsed=(now-PST)/1000;
+  var prog=Math.min(1,elapsed/TOTAL);
+  var eng=T0?(now-T0)/1000:0;
+
+  ctx.clearRect(0,0,CW,CH);
+
+  /* left vignette */
+  var lv=ctx.createLinearGradient(0,0,CW*0.42,0);
+  lv.addColorStop(0,'rgba(5,9,20,1.0)');
+  lv.addColorStop(0.30,'rgba(5,9,20,0.99)');
+  lv.addColorStop(0.48,'rgba(5,9,20,0.88)');
+  lv.addColorStop(0.62,'rgba(5,9,20,0.40)');
+  lv.addColorStop(0.75,'rgba(5,9,20,0.08)');
+  lv.addColorStop(1,'rgba(5,9,20,0)');
+  ctx.fillStyle=lv; ctx.fillRect(0,0,CW,CH);
+
+  /* bottom fade */
+  var bf=ctx.createLinearGradient(0,CH*0.82,0,CH);
+  bf.addColorStop(0,'rgba(4,9,20,0)');
+  bf.addColorStop(1,'rgba(4,9,20,0.94)');
+  ctx.fillStyle=bf; ctx.fillRect(0,0,CW,CH);
+
+  /* blueprint paper glow */
+  var bg=ctx.createRadialGradient(CW*0.72,CH*0.42,0,CW*0.72,CH*0.42,CW*0.60);
+  bg.addColorStop(0,'rgba(16,46,100,0.22)');
+  bg.addColorStop(1,'rgba(4,9,20,0)');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,CW,CH);
+
+  var sh=Math.min(1,prog*2.4);
+
+  /* dust */
+  DUST.forEach(function(d){
+    d.ny+=d.vy; d.nx+=d.vx+Math.sin(FR*0.009+d.ph)*0.000032; d.ph+=d.sp;
+    if(d.ny<-0.01){d.ny=1.01;d.nx=0.32+Math.random()*0.64;}
+    if(d.nx<0.30)d.nx=0.30; if(d.nx>1.0)d.nx=0.32;
+    var fa=d.a*sh*(0.52+0.48*Math.sin(d.ph));
+    if(fa<0.014)return;
+    ctx.beginPath();ctx.arc(d.nx*CW,d.ny*CH,d.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(155,212,255,'+fa+')';ctx.fill();
+  });
+
+  /* sparks */
+  SPARKS.forEach(function(s){
+    s.life+=s.decay;s.nx+=s.vx;s.ny+=s.vy;
+    if(s.life>1||s.ny<-0.01){
+      s.life=0;s.nx=0.36+Math.random()*0.60;s.ny=0.08+Math.random()*0.88;
+    }
+    var fa=s.a*sh*(1-s.life)*(1-s.life);
+    if(fa<0.018)return;
+    var sr=s.r*(1+0.28*Math.sin(FR*0.038+s.ph));
+    ctx.beginPath();ctx.arc(s.nx*CW,s.ny*CH,sr,0,Math.PI*2);
+    ctx.fillStyle='rgba(201,169,110,'+fa+')';ctx.fill();
+  });
+
+  /* glow pulses */
+  if(prog<0.97&&FR%45===0){
+    addGlow(CW*(0.38+Math.random()*0.56),CH*(0.05+Math.random()*0.88),
+            Math.random()>0.3,Math.random()*44+24);
+  }
+  for(var gi=GLOWS.length-1;gi>=0;gi--){
+    var gp=GLOWS[gi];
+    gp.r+=gp.r<gp.mr*0.26?2.4:1.0; gp.a*=0.968;
+    if(gp.r>gp.mr||gp.a<0.004){GLOWS.splice(gi,1);continue;}
+    var gc=gp.blue?'108,196,255':'201,169,110';
+    var gr=ctx.createRadialGradient(gp.x,gp.y,0,gp.x,gp.y,gp.r);
+    gr.addColorStop(0,'rgba('+gc+','+gp.a+')');
+    gr.addColorStop(0.42,'rgba('+gc+','+(gp.a*0.18)+')');
+    gr.addColorStop(1,'rgba('+gc+',0)');
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(gp.x,gp.y,gp.r,0,Math.PI*2);ctx.fill();
+  }
+
+  /* ── SHIMMER WAVES ─────────────────────────────── */
+  WAVES.forEach(function(w){
+    if(w.done)return;
+    if(!w.fired&&eng>=w.t){
+      w.fired=true; w.x=CW*0.30; w.a=1.0;
+    }
+    if(!w.fired)return;
+    /* sweep speed — crosses full plan in ~1.2s at 60fps */
+    w.x+=(CW*0.70)/(1.2*60);
+    w.a*=0.976;
+    if(w.x>CW*1.05||w.a<0.008){w.done=true;return;}
+
+    var wa=w.a, wW=90;
+
+    /* gold outer bloom */
+    var og=ctx.createLinearGradient(w.x-wW,0,w.x+wW,0);
+    og.addColorStop(0,'rgba(201,169,110,0)');
+    og.addColorStop(0.38,'rgba(220,188,128,'+wa*0.09+')');
+    og.addColorStop(0.5,'rgba(235,205,148,'+wa*0.26+')');
+    og.addColorStop(0.62,'rgba(220,188,128,'+wa*0.09+')');
+    og.addColorStop(1,'rgba(201,169,110,0)');
+    ctx.fillStyle=og;ctx.fillRect(w.x-wW,0,wW*2,CH);
+
+    /* cyan inner core */
+    var cg=ctx.createLinearGradient(w.x-35,0,w.x+35,0);
+    cg.addColorStop(0,'rgba(120,210,255,0)');
+    cg.addColorStop(0.35,'rgba(165,228,255,'+wa*0.22+')');
+    cg.addColorStop(0.5,'rgba(210,242,255,'+wa*0.62+')');
+    cg.addColorStop(0.65,'rgba(165,228,255,'+wa*0.22+')');
+    cg.addColorStop(1,'rgba(120,210,255,0)');
+    ctx.fillStyle=cg;ctx.fillRect(w.x-35,0,70,CH);
+
+    /* bright leading edge */
+    ctx.beginPath();ctx.moveTo(w.x,0);ctx.lineTo(w.x,CH);
+    ctx.strokeStyle='rgba(215,242,255,'+wa*0.70+')';ctx.lineWidth=1.8;ctx.stroke();
+
+    /* horizontal lines — like a scanner */
+    for(var hl=0;hl<CH;hl+=28){
+      var hla=wa*0.04*(0.5+0.5*Math.sin(hl*0.1+FR*0.05));
+      ctx.beginPath();ctx.moveTo(w.x-wW,hl);ctx.lineTo(w.x+12,hl);
+      ctx.strokeStyle='rgba(180,228,255,'+hla+')';ctx.lineWidth=0.5;ctx.stroke();
+    }
+
+    if(FR%3===0) addGlow(w.x,CH*(0.15+Math.random()*0.7),true,16+Math.random()*28);
+  });
+
+  /* ── PEN TIP ───────────────────────────────────── */
+  if(prog<0.97&&T0){
+    var nowS=(now-T0)/1000;
+    var bestS=null,bestT2=-999;
+    STROKES.forEach(function(s){
+      if(s.done)return;
+      if(s.t0<=nowS&&s.t0>bestT2){bestT2=s.t0;bestS=s;}
+    });
+    if(bestS){
+      var lT=Math.min(1,(nowS-bestS.t0)/bestS.dur);
+      try{
+        var pt=bestS.el.getPointAtLength(bestS.len*lT);
+        var svgR=svg.getBoundingClientRect();
+        var cvR=cv.getBoundingClientRect();
+        var vb=svg.viewBox.baseVal;
+        var scX=svgR.width/vb.width;
+        var scY=svgR.height/vb.height;
+        /* convert SVG point → screen → canvas-local (DPR already handled by ctx transform) */
+        penX=(svgR.left - cvR.left) + pt.x*scX;
+        penY=(svgR.top  - cvR.top)  + pt.y*scY;
+      }catch(_){}
+    }
+    /* Only lerp if within reasonable distance — prevents jumps between strokes */
+    var pdx=penX-psX, pdy=penY-psY;
+    var pdist=Math.sqrt(pdx*pdx+pdy*pdy);
+    if(pdist>180){ psX=penX; psY=penY; } /* teleport if too far */
+    else{ psX+=pdx*0.18; psY+=pdy*0.18; }
+
+    /* outer halo */
+    var ph=ctx.createRadialGradient(psX,psY,0,psX,psY,32);
+    ph.addColorStop(0,'rgba(218,245,255,1.0)');
+    ph.addColorStop(0.18,'rgba(155,222,255,0.65)');
+    ph.addColorStop(0.55,'rgba(90,180,248,0.22)');
+    ph.addColorStop(1,'rgba(60,158,238,0)');
+    ctx.fillStyle=ph;ctx.fillRect(psX-32,psY-32,64,64);
+
+    /* sharp centre */
+    ctx.beginPath();ctx.arc(psX,psY,3.4,0,Math.PI*2);
+    ctx.fillStyle='rgba(238,250,255,1)';ctx.fill();
+    ctx.beginPath();ctx.arc(psX-1,psY-1,1.3,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,255,255,1)';ctx.fill();
+
+    /* trailing dust */
+    if(FR%4===0){
+      DUST.push({nx:psX/CW,ny:psY/CH,
+        vy:-(Math.random()*0.0032+0.0008),
+        vx:(Math.random()-0.5)*0.0024,
+        r:0.5+Math.random()*0.8,a:0.75,ph:0,sp:0.07});
+      if(DUST.length>165)DUST.shift();
+    }
+    if(FR%6===0) addGlow(psX,psY,true,12+Math.random()*16);
+  }
+
+  /* scan line */
+  if(prog<0.95){
+    var sy=(FR*1.0)%CH;
+    var sg=ctx.createLinearGradient(0,sy-22,0,sy+22);
+    sg.addColorStop(0,'rgba(100,178,255,0)');
+    sg.addColorStop(0.5,'rgba(100,178,255,0.018)');
+    sg.addColorStop(1,'rgba(100,178,255,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,sy-22,CW,44);
+    ctx.fillStyle='rgba(108,185,255,'+((1-prog)*0.40+0.06)+')';
+    ctx.font='300 7px "Courier New",monospace';ctx.textAlign='right';
+    ctx.fillText('CBR-2024-GF-FF-001  ·  PLOTTING '+Math.floor(prog*100)+'%',CW-18,CH-12);
+  }
+
+  /* vignette */
+  var vig=ctx.createRadialGradient(CW*0.65,CH*0.42,CH*0.10,CW*0.65,CH*0.42,CH*1.08);
+  vig.addColorStop(0,'rgba(4,9,20,0)');
+  vig.addColorStop(1,'rgba(3,7,16,0.58)');
+  ctx.fillStyle=vig;ctx.fillRect(0,0,CW,CH);
+
+  requestAnimationFrame(canvasDraw);
+}
+requestAnimationFrame(canvasDraw);
+
+}catch(e){ console.error('Blueprint engine error:',e); }
+
+})();
+</script>
+</body>
+</html>
